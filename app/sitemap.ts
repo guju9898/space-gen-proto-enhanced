@@ -21,6 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteBlogUrl(`/academy/${lesson.slug}`),
       lastModified: new Date("2026-10-20"),
     })),
+    // Developer / agent-facing docs (Fern Agent Score llms-txt-coverage)
+    { url: absoluteBlogUrl("/developers"), lastModified: new Date("2026-11-28") },
+    { url: absoluteBlogUrl("/developers.md"), lastModified: new Date("2026-11-28") },
+    { url: absoluteBlogUrl("/llms.txt"), lastModified: new Date("2026-11-28") },
+    { url: absoluteBlogUrl("/openapi/v1.yaml"), lastModified: new Date("2026-11-28") },
   ]
 
   const posts = getAllPostMetas().map((post) => ({
