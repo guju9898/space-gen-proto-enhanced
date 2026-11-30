@@ -38,11 +38,11 @@ export function CompareSlider({
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={beforeSrc} alt="Site photo" className="block max-h-[70dvh] w-full object-contain" draggable={false} />
+        <img src={beforeSrc} alt="Before: original site photo" className="block max-h-[70dvh] w-full object-contain" draggable={false} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={afterSrc}
-          alt="Render"
+          alt="After: AI concept rendering of the same space"
           className="absolute inset-0 h-full w-full object-contain"
           style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
           draggable={false}

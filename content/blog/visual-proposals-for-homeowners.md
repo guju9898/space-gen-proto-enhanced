@@ -17,6 +17,7 @@ relatedSlugs:
   - outdoor-kitchen-rendering-from-photo
   - hardscape-visualization-job-site-photo
   - ai-landscape-design-software-for-contractors
+  - what-to-include-in-landscaping-proposal
 ---
 
 A visual proposal for homeowners is a quote that shows them a picture of the finished project on their own property, next to the scope and the price. Contractors build one by taking a photo on the site visit, generating a photorealistic concept from it, and placing that image at the front of the proposal so the number reads as "this is what you get."
