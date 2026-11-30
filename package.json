@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "probe:render": "tsx scripts/probe-render-loop.ts",
+    "check:upstash": "tsx scripts/check-upstash.ts",
     "text:normalize": "node scripts/normalize-text.mjs"
   },
   "dependencies": {

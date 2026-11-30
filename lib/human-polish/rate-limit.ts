@@ -15,8 +15,10 @@
  * Development: in-memory fallback when Upstash is not configured. Prefix
  * defaults to `hp:development`.
  *
- * Failure policy: if Upstash is configured but a request errors, we FAIL
- * CLOSED (deny with a short retry) so an outage cannot silently disable limits.
+ * Failure policy: if Upstash is configured but a request errors, retry once
+ * after 200ms, then FAIL CLOSED so an outage cannot silently disable limits.
+ * Logs include the error name, a redacted message, and the HTTP status when
+ * the error is an Upstash error. Never log the Redis URL, token, or identifier.
  *
  * Identifiers that may contain IPs (or other potentially identifying data) are
  * hashed before use. Never log the raw identifier.
@@ -25,6 +27,14 @@
 import { createHash } from "crypto"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
+import {
+  formatRateLimitFailure,
+  limitWithRetry,
+  rateLimitSecrets,
+  type RateLimitDeps,
+  type RateLimiter,
+  type SafeRateLimitError,
+} from "@/lib/upstash/limit-with-retry"
 
 export type RateLimitResult = {
   ok: boolean
@@ -32,6 +42,8 @@ export type RateLimitResult = {
   retryAfterSeconds: number
   /** True when production (or required config) cannot rate-limit safely. */
   configurationError?: boolean
+  /** True when Upstash errored after one retry — deny, never bypass. */
+  unavailable?: boolean
 }
 
 /** Stable endpoint suffixes — limits remain independent per feature. */
@@ -162,6 +174,36 @@ function configurationErrorResult(message: string): RateLimitResult {
 
 // --- Public API ------------------------------------------------------------
 
+function logHumanPolishLimitError(info: SafeRateLimitError, attempt: 1 | 2) {
+  const line = `[human-polish] ${formatRateLimitFailure(
+    info,
+    attempt === 1 ? "rate limiter unavailable; retrying" : "rate limiter unavailable; failing closed"
+  )}`
+  if (attempt === 1) console.warn(line)
+  else console.error(line)
+}
+
+async function finishHumanPolishLimit(
+  limiter: RateLimiter,
+  hashedId: string,
+  secrets: string[],
+  sleep?: (ms: number) => Promise<void>
+): Promise<RateLimitResult> {
+  const outcome = await limitWithRetry(limiter, hashedId, {
+    secrets,
+    sleep,
+    onError: logHumanPolishLimitError,
+  })
+  if (!outcome.ok) {
+    return { ok: false, remaining: 0, retryAfterSeconds: 5, unavailable: true }
+  }
+  const res = outcome.result
+  const retryAfterSeconds = res.success
+    ? 0
+    : Math.max(1, Math.ceil((res.reset - Date.now()) / 1000))
+  return { ok: res.success, remaining: res.remaining, retryAfterSeconds }
+}
+
 /**
  * Check and consume one unit against a sliding-window rate limit for a
  * Human Polish feature. The identifier (e.g. client IP) is hashed server-side
@@ -171,8 +213,19 @@ export async function checkRateLimit(
   feature: HpRateLimitFeature,
   identifier: string,
   limit: number,
-  windowMs: number
+  windowMs: number,
+  deps?: RateLimitDeps
 ): Promise<RateLimitResult> {
+  if (deps?.limiter) {
+    const hashedId = hashRateLimitIdentifier(identifier)
+    return finishHumanPolishLimit(
+      deps.limiter,
+      hashedId,
+      rateLimitSecrets([identifier, hashedId]),
+      deps.sleep
+    )
+  }
+
   const env = resolveDeployEnvironment()
   const prefixResult = resolveRateLimitPrefix()
   if (!prefixResult.ok) {
@@ -194,18 +247,8 @@ export async function checkRateLimit(
     return checkInMemory(memoryKey, limit, windowMs)
   }
 
-  try {
-    // Identifier is the hashed value only — feature/env live in the Ratelimit prefix.
-    const res = await limiter.limit(hashedId)
-    const retryAfterSeconds = res.success
-      ? 0
-      : Math.max(1, Math.ceil((res.reset - Date.now()) / 1000))
-    return { ok: res.success, remaining: res.remaining, retryAfterSeconds }
-  } catch {
-    // Fail closed: Upstash is configured but errored — do not silently allow.
-    console.error("[human-polish] rate limiter unavailable; failing closed")
-    return { ok: false, remaining: 0, retryAfterSeconds: 5 }
-  }
+  // Identifier is the hashed value only — feature/env live in the Ratelimit prefix.
+  return finishHumanPolishLimit(limiter, hashedId, rateLimitSecrets([identifier, hashedId]))
 }
 
 /** Best-effort client IP from common proxy headers. Never log the returned value. */

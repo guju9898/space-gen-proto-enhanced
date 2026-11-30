@@ -4,21 +4,30 @@
  * Production is fail-closed:
  * - Missing Upstash URL/token → configurationError (auth maps to 503)
  * - Missing UPSTASH_RATELIMIT_PREFIX in production → configurationError
- * - Upstash request errors → 503 with short Retry-After (no in-memory bypass)
+ * - Upstash request errors → retry once after 200ms, then 503 (no in-memory bypass).
+ *   Logs include the error name, a redacted message, and the Upstash HTTP status.
  *
  * Preview/development may fall back to in-memory limits when Upstash is unset.
  * Identifiers are hashed before Redis/memory keys; never log raw API keys.
  */
 
-import { createHash } from "crypto"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 import {
+  hashRateLimitIdentifier,
   resolveDeployEnvironment,
   resolveRateLimitPrefix,
   type RateLimitResult,
 } from "@/lib/human-polish/rate-limit"
 import { logPublicApiEvent } from "@/lib/api/v1/observability"
+import {
+  formatRateLimitFailure,
+  limitWithRetry,
+  rateLimitSecrets,
+  type RateLimitDeps,
+  type RateLimiter,
+  type SafeRateLimitError,
+} from "@/lib/upstash/limit-with-retry"
 
 export const PUBLIC_API_RATE_LIMIT = 60
 export const PUBLIC_API_RATE_WINDOW_MS = 60_000
@@ -67,9 +76,66 @@ function memoryLimit(id: string, limit: number, windowMs: number): RateLimitResu
   return { ok: true, remaining: Math.max(0, limit - hits.length), retryAfterSeconds: 0 }
 }
 
+function logPublicLimitError(info: SafeRateLimitError, attempt: 1 | 2) {
+  logPublicApiEvent({
+    level: attempt === 1 ? "warn" : "error",
+    route: "/api/v1/*",
+    status: 503,
+    code: "rate_limit_unavailable",
+    message: formatRateLimitFailure(
+      info,
+      attempt === 1
+        ? "upstash rate limit check failed; retrying"
+        : "upstash rate limit check failed; denying request"
+    ),
+  })
+}
+
+async function finishPublicLimit(
+  limiter: RateLimiter,
+  hashed: string,
+  secrets: string[],
+  sleep?: (ms: number) => Promise<void>
+): Promise<PublicApiRateLimitResult> {
+  const outcome = await limitWithRetry(limiter, hashed, {
+    secrets,
+    sleep,
+    onError: logPublicLimitError,
+  })
+  if (!outcome.ok) {
+    return { ok: false, remaining: 0, retryAfterSeconds: 30, unavailable: true }
+  }
+  const result = outcome.result
+  const limited = !result.success
+  const retryAfterSeconds = limited
+    ? Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))
+    : 0
+  if (limited) {
+    logPublicApiEvent({
+      level: "warn",
+      route: "/api/v1/*",
+      status: 429,
+      code: "rate_limited",
+      message: "public api rate limit exceeded",
+    })
+  }
+  return {
+    ok: result.success,
+    remaining: result.remaining,
+    retryAfterSeconds,
+  }
+}
+
 /** 60 requests / minute per API key (generate counts too). Production: fail-closed without Upstash. */
-export async function checkPublicApiRateLimit(apiKeyId: string): Promise<PublicApiRateLimitResult> {
-  const hashed = createHash("sha256").update(apiKeyId, "utf8").digest("hex").slice(0, 32)
+export async function checkPublicApiRateLimit(
+  apiKeyId: string,
+  deps?: RateLimitDeps
+): Promise<PublicApiRateLimitResult> {
+  const hashed = hashRateLimitIdentifier(apiKeyId)
+  if (deps?.limiter) {
+    return finishPublicLimit(deps.limiter, hashed, rateLimitSecrets([apiKeyId, hashed]), deps.sleep)
+  }
+
   const prefixResult = resolveRateLimitPrefix()
   const env = resolveDeployEnvironment()
 
@@ -97,37 +163,8 @@ export async function checkPublicApiRateLimit(apiKeyId: string): Promise<PublicA
     return { ok: false, remaining: 0, retryAfterSeconds: 60, configurationError: true }
   }
 
-  try {
-    const result = await limiter.limit(hashed)
-    const limited = !result.success
-    const retryAfterSeconds = limited
-      ? Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))
-      : 0
-    if (limited) {
-      logPublicApiEvent({
-        level: "warn",
-        route: "/api/v1/*",
-        status: 429,
-        code: "rate_limited",
-        message: "public api rate limit exceeded",
-      })
-    }
-    return {
-      ok: result.success,
-      remaining: result.remaining,
-      retryAfterSeconds,
-    }
-  } catch {
-    // Upstash outage: fail closed (deny) so limits cannot be bypassed.
-    logPublicApiEvent({
-      level: "error",
-      route: "/api/v1/*",
-      status: 503,
-      code: "rate_limit_unavailable",
-      message: "upstash rate limit check failed; denying request",
-    })
-    return { ok: false, remaining: 0, retryAfterSeconds: 30, unavailable: true }
-  }
+  // Retry once, then fail closed. The log carries the Upstash error name, not the key.
+  return finishPublicLimit(limiter, hashed, rateLimitSecrets([apiKeyId, hashed]))
 }
 
 export function rateLimitHeaders(result: RateLimitResult): HeadersInit {
