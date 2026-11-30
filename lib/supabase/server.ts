@@ -1,6 +1,14 @@
 import { createServerClient } from "@supabase/ssr"
+import type { SupabaseClient } from "@supabase/supabase-js"
 import { cookies } from "next/headers"
 import { applyServerCookieWrites, type CookieToSet } from "@/lib/supabase/serverCookies"
+
+/** Test-only stand-in. Production callers never set this. */
+let serverClientForTests: SupabaseClient | null = null
+
+export function setSupabaseServerClientForTests(client: SupabaseClient | null) {
+  serverClientForTests = client
+}
 
 /**
  * SERVER-SIDE SUPABASE CLIENT (FOR API ROUTES, SERVER ACTIONS & SERVER COMPONENTS)
@@ -10,6 +18,8 @@ import { applyServerCookieWrites, type CookieToSet } from "@/lib/supabase/server
  * proxy.ts refreshes expired sessions for /studio/*.
  */
 export async function createSupabaseServerClient() {
+  if (serverClientForTests) return serverClientForTests
+
   const cookieStore = await cookies()
 
   return createServerClient(
@@ -20,8 +30,9 @@ export async function createSupabaseServerClient() {
         getAll() {
           return cookieStore.getAll()
         },
-        setAll(cookiesToSet: CookieToSet[]) {
-          applyServerCookieWrites(cookieStore, cookiesToSet)
+        async setAll(cookiesToSet: CookieToSet[]) {
+          // Server Components can't set cookies; middleware/proxy refreshes the session.
+          await applyServerCookieWrites(cookieStore, cookiesToSet)
         },
       },
     }

@@ -12,7 +12,7 @@ import {
   prefersMarkdown,
 } from "@/lib/docs/developersMarkdown"
 import { GALLERY_PRESET_COOKIE, isPresetSlug } from "@/lib/gallery/presets"
-import { updateSession } from "@/lib/supabase/updateSession"
+import { updateSession, type UpdateSessionOptions } from "@/lib/supabase/updateSession"
 
 const CANONICAL_HOST = "www.renderspace.ai"
 const DEMO_MODE_COOKIE = "renderspace_demo_mode"
@@ -26,7 +26,10 @@ function withDocsDiscoveryHeaders(res: NextResponse): NextResponse {
   return res
 }
 
-export async function proxy(request: NextRequest) {
+export async function proxy(
+  request: NextRequest,
+  hooks?: Pick<UpdateSessionOptions, "createClient">
+) {
   const host = request.nextUrl.hostname
   if (host === "renderspace.ai") {
     const path = request.nextUrl.pathname + request.nextUrl.search
@@ -66,7 +69,10 @@ export async function proxy(request: NextRequest) {
   // Refresh expired Supabase sessions for Studio (including /studio/projects/*)
   // before other cookie writes, so setAll can replace `res` safely.
   if (isStudio) {
-    res = await updateSession(request, res, { requestHeaders })
+    res = await updateSession(request, res, {
+      requestHeaders,
+      createClient: hooks?.createClient,
+    })
   }
 
   if (experiment?.shouldSetCookie) {

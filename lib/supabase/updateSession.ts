@@ -4,6 +4,14 @@ import { NextResponse } from "next/server"
 
 type CreateClient = typeof createServerClient
 
+export type UpdateSessionOptions = {
+  createClient?: CreateClient
+  supabaseUrl?: string
+  supabaseAnonKey?: string
+  /** Preserve proxy request headers (e.g. experiment) when setAll rebuilds the response. */
+  requestHeaders?: Headers
+}
+
 /**
  * Refresh the Supabase auth session on a Proxy / middleware response.
  *
@@ -18,23 +26,17 @@ type CreateClient = typeof createServerClient
 export async function updateSession(
   request: NextRequest,
   response: NextResponse,
-  opts: {
-    createClient?: CreateClient
-    supabaseUrl?: string
-    supabaseAnonKey?: string
-    /** Preserve proxy request headers (e.g. experiment) when setAll rebuilds the response. */
-    requestHeaders?: Headers
-  } = {}
+  opts: UpdateSessionOptions = {}
 ): Promise<NextResponse> {
   const url = opts.supabaseUrl ?? process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = opts.supabaseAnonKey ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) return response
+  if (!opts.createClient && (!url || !key)) return response
 
   const createClient = opts.createClient ?? createServerClient
   let res = response
   const headerSource = opts.requestHeaders
 
-  const supabase = createClient(url, key, {
+  const supabase = createClient(url ?? "", key ?? "", {
     cookies: {
       getAll() {
         return request.cookies.getAll()

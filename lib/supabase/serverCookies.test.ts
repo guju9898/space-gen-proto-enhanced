@@ -3,27 +3,27 @@ import { describe, it } from "node:test"
 import { applyServerCookieWrites } from "./serverCookies"
 
 describe("applyServerCookieWrites", () => {
-  it("does not throw when cookieStore.set fails (Server Component context)", () => {
+  it("setAll in a Server Component context does not throw", async () => {
     const cookieStore = {
       set() {
         throw new Error("Cookies can only be modified in a Server Action or Route Handler.")
       },
     }
-    assert.doesNotThrow(() =>
+    await assert.doesNotReject(() =>
       applyServerCookieWrites(cookieStore, [
         { name: "sb-access-token", value: "refreshed", options: { path: "/" } },
       ])
     )
   })
 
-  it("writes cookies when set is allowed (Server Action / Route Handler)", () => {
+  it("writes cookies when set is allowed (Server Action / Route Handler)", async () => {
     const written: { name: string; value: string }[] = []
     const cookieStore = {
       set(name: string, value: string) {
         written.push({ name, value })
       },
     }
-    applyServerCookieWrites(cookieStore, [
+    await applyServerCookieWrites(cookieStore, [
       { name: "sb-access-token", value: "new-access", options: { path: "/" } },
       { name: "sb-refresh-token", value: "new-refresh", options: { path: "/" } },
     ])

@@ -5,6 +5,15 @@ import { GALLERY_PRESET_COOKIE, resolveGalleryPreset, studioPresetHref } from "@
 
 const DEMO_MODE_COOKIE = "renderspace_demo_mode"
 
+/** Where a signed-out Studio visitor is sent. Preset deep-links keep their next path. */
+export function studioSignedOutRedirect(presetCookie: string | undefined): string {
+  const preset = resolveGalleryPreset(presetCookie)
+  if (preset) {
+    return `/?login=1&next=${encodeURIComponent(studioPresetHref(preset))}`
+  }
+  return "/?login=1"
+}
+
 export default async function StudioLayout({
   children,
 }: {
@@ -25,11 +34,7 @@ export default async function StudioLayout({
   } = await supabase.auth.getUser()
 
   if (!user) {
-    const preset = resolveGalleryPreset(cookieStore.get(GALLERY_PRESET_COOKIE)?.value)
-    if (preset) {
-      redirect(`/?login=1&next=${encodeURIComponent(studioPresetHref(preset))}`)
-    }
-    redirect("/?login=1")
+    redirect(studioSignedOutRedirect(cookieStore.get(GALLERY_PRESET_COOKIE)?.value))
   }
 
   return <>{children}</>
