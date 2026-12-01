@@ -6,7 +6,7 @@ description: "What to include in a landscaping proposal: scope, itemized price, 
 excerpt: "The eight things a landscaping proposal should include, where the picture of the finished yard belongs, and how to keep the proposal from getting cut."
 category: Workflow
 datePublished: 2026-11-04
-dateModified: 2026-11-04
+dateModified: 2026-11-30
 author: KeSean Fallon
 featuredImage: /landing/renders/landscape-hero-01.jpg
 featuredImageAlt: "Landscape concept rendering of a modern black A-frame home with a curving flagstone path and native planting"
@@ -76,6 +76,10 @@ Page two would explain the scope, including site preparation, hardscape installa
 I'd also include a second concept showing the same yard with a bluestone walkway instead of limestone, priced as an alternative. That gives the homeowner a meaningful choice without changing the entire proposal.
 
 ## Frequently asked questions
+
+### How do you write a landscaping proposal?
+
+Open with a short cover note, then a picture of the finished yard, the scope with materials named, an itemized price, the timeline, payment terms, proof of insurance and licenses, and a place to sign. Write it in plain words for the homeowner and price optional upgrades separately.
 
 ### How long should a landscaping proposal be?
 
