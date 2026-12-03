@@ -3,7 +3,7 @@ import type { CookieOptions } from "@supabase/ssr"
 export type CookieToSet = { name: string; value: string; options: CookieOptions }
 
 type CookieWriter = {
-  set: (name: string, value: string, options?: CookieOptions) => void | Promise<void>
+  set: (name: string, value: string, options?: CookieOptions) => unknown
 }
 
 /**

@@ -1,6 +1,14 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
+import { cookies } from "next/headers"
 import { applyServerCookieWrites } from "./serverCookies"
+
+/** Typecheck only. Proves Next's `cookies()` store is accepted without a cast. */
+async function _nextCookieStoreIsWritable(): Promise<void> {
+  await applyServerCookieWrites(await cookies(), [])
+}
+
+void _nextCookieStoreIsWritable
 
 describe("applyServerCookieWrites", () => {
   it("setAll in a Server Component context does not throw", async () => {
@@ -30,6 +38,17 @@ describe("applyServerCookieWrites", () => {
     assert.deepEqual(written, [
       { name: "sb-access-token", value: "new-access" },
       { name: "sb-refresh-token", value: "new-refresh" },
+    ])
+  })
+
+  it("accepts a set() that returns the cookie store", async () => {
+    const store = {
+      set(name: string, value: string) {
+        return { name, value }
+      },
+    }
+    await applyServerCookieWrites(store, [
+      { name: "sb-access-token", value: "fresh-access", options: { path: "/" } },
     ])
   })
 })
