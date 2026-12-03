@@ -51,10 +51,16 @@ describe("schema ids", () => {
 })
 
 describe("organization", () => {
-  it("names the founder and Instagram profile", () => {
+  it("names the founder and live profiles", () => {
     const org = siteGraphLd()["@graph"][0] as Record<string, unknown>
+    const sameAs = [
+      "https://www.instagram.com/renderspace_ai/",
+      "https://www.capterra.com/p/10269272/Renderspace/",
+      "https://www.g2.com/products/renderspace/reviews",
+    ]
     assert.deepEqual(org.founder, { "@type": "Person", name: "KeSean Fallon" })
-    assert.deepEqual(org.sameAs, [...SITE.sameAs])
+    assert.deepEqual([...SITE.sameAs], sameAs)
+    assert.deepEqual(org.sameAs, sameAs)
   })
 })
 

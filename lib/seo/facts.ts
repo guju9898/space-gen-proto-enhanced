@@ -26,8 +26,8 @@ import { CATALOG, dollarsFromCents, type FactsPlanKey } from "@/lib/pricing/cata
  */
 export const SOCIAL_PROFILES = [
   { key: "instagram", name: "Instagram", url: "https://www.instagram.com/renderspace_ai/" },
-  { key: "capterra", name: "Capterra", url: "" },
-  { key: "g2", name: "G2", url: "" },
+  { key: "capterra", name: "Capterra", url: "https://www.capterra.com/p/10269272/Renderspace/" },
+  { key: "g2", name: "G2", url: "https://www.g2.com/products/renderspace/reviews" },
 ] as const
 
 export const LIVE_PROFILES = SOCIAL_PROFILES.filter((p) => p.url.length > 0)
