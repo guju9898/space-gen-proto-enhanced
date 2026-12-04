@@ -3,6 +3,9 @@ import Link from "next/link"
 import { Star } from "lucide-react"
 import { LIVE_PROFILES } from "@/lib/seo/facts"
 
+const SOCIAL_AND_REVIEW_PROFILES = LIVE_PROFILES.filter((p) => p.kind !== "developer")
+const DEVELOPER_PROFILES = LIVE_PROFILES.filter((p) => p.kind === "developer")
+
 const FOOTER_LINKS = [
   { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
@@ -55,9 +58,9 @@ export function SiteFooter({ className = "" }: { className?: string }) {
             ))}
           </nav>
 
-          {LIVE_PROFILES.length > 0 && (
+          {SOCIAL_AND_REVIEW_PROFILES.length > 0 && (
             <div className="flex items-center gap-4">
-              {LIVE_PROFILES.map((p) => (
+              {SOCIAL_AND_REVIEW_PROFILES.map((p) => (
                 <a
                   key={p.key}
                   href={p.url}
@@ -77,6 +80,24 @@ export function SiteFooter({ className = "" }: { className?: string }) {
                 </a>
               ))}
             </div>
+          )}
+
+          {DEVELOPER_PROFILES.length > 0 && (
+            <nav aria-label="Renderspace API listings" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+              <span>Renderspace API:</span>
+              {DEVELOPER_PROFILES.map((p) => (
+                <a
+                  key={p.key}
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Renderspace API on ${p.name}`}
+                  className="hover:text-white"
+                >
+                  {p.name}
+                </a>
+              ))}
+            </nav>
           )}
         </div>
 
