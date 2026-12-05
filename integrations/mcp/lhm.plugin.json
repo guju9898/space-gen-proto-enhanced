@@ -1,0 +1,110 @@
+{
+  "author": "Renderspace (https://www.renderspace.ai)",
+  "description": "Official Renderspace MCP server and CLI: turn a job-site photo into a photorealistic pool, patio, landscape, exterior or interior concept in about 30 seconds.",
+  "cloudEndpoint": "https://www.renderspace.ai/api/mcp",
+  "homepage": "https://www.renderspace.ai/developers",
+  "identifier": "renderspace",
+  "name": "Renderspace",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "rendering",
+    "ai-rendering",
+    "landscape-design",
+    "pool-design",
+    "architecture",
+    "mcp"
+  ],
+  "tools": [
+    {
+      "name": "create_render",
+      "title": "Create a render",
+      "description": "Turn a job-site photo into a photorealistic design concept (pool, patio, outdoor kitchen, landscape, exterior or interior) in about 30 seconds. Charges 2 Renderspace credits on success. Returns the render with image_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "space_type": {
+            "type": "string",
+            "enum": [
+              "landscape",
+              "exterior",
+              "interior"
+            ],
+            "description": "landscape for yards, pools and patios; exterior for facades; interior for rooms."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public HTTPS URL of the source photo."
+          },
+          "instruction": {
+            "type": "string",
+            "description": "Plain-language design brief, e.g. 'linear pool, travertine deck, warm dusk lighting'."
+          },
+          "realism": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Optional realism level (0-100)."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Optional. Reusing a key returns the earlier render."
+          }
+        },
+        "required": [
+          "space_type",
+          "image_url",
+          "instruction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_render",
+      "title": "Get a render",
+      "description": "Fetch one render by its id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Render id returned by create_render."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_renders",
+      "title": "List renders",
+      "description": "List your most recent renders, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_credits",
+      "title": "Get credits",
+      "description": "Show remaining Renderspace credits and plan. Free; does not use credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "version": "1.0.1"
+}

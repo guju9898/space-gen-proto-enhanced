@@ -3,7 +3,7 @@
   "name": "io.github.guju9898/renderspace",
   "title": "Renderspace",
   "description": "Turn a job-site photo into a photorealistic pool, patio, landscape, exterior or interior concept.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.renderspace.ai/developers",
   "repository": {
     "url": "https://github.com/guju9898/space-gen-proto-enhanced",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "renderspace-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

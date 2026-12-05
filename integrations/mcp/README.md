@@ -25,6 +25,19 @@ https://www.renderspace.ai/api/mcp
 
 with the header `Authorization: Bearer <your API key>`.
 
+```json
+{
+  "mcpServers": {
+    "renderspace": {
+      "url": "https://www.renderspace.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer rs_live_..."
+      }
+    }
+  }
+}
+```
+
 ## Option 2: local server (stdio)
 
 Claude Desktop, Cursor, Windsurf and most clients:
