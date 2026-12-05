@@ -102,7 +102,13 @@ export function SiteFooter({ className = "" }: { className?: string }) {
         </div>
 
         <div className="text-center text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Renderspace. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Renderspace. All rights reserved.
+            {" · "}
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

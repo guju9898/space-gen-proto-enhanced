@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date("2026-10-20"),
     })),
     // Developer / agent-facing docs (Fern Agent Score llms-txt-coverage)
+    { url: absoluteBlogUrl("/privacy"), lastModified: new Date("2026-12-04") },
     { url: absoluteBlogUrl("/developers"), lastModified: new Date("2026-11-28") },
     { url: absoluteBlogUrl("/developers.md"), lastModified: new Date("2026-11-28") },
     { url: absoluteBlogUrl("/llms.txt"), lastModified: new Date("2026-11-28") },
