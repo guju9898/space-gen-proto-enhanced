@@ -25,9 +25,16 @@ import { CATALOG, dollarsFromCents, type FactsPlanKey } from "@/lib/pricing/cata
  * Leave url empty until a profile is live; empty entries are hidden everywhere.
  */
 export const SOCIAL_PROFILES = [
-  { key: "instagram", name: "Instagram", url: "https://www.instagram.com/renderspace_ai/" },
-  { key: "capterra", name: "Capterra", url: "https://www.capterra.com/p/10269272/Renderspace/" },
-  { key: "g2", name: "G2", url: "https://www.g2.com/products/renderspace/reviews" },
+  { key: "instagram", kind: "social", name: "Instagram", url: "https://www.instagram.com/renderspace_ai/" },
+  { key: "capterra", kind: "reviews", name: "Capterra", url: "https://www.capterra.com/p/10269272/Renderspace/" },
+  { key: "g2", kind: "reviews", name: "G2", url: "https://www.g2.com/products/renderspace/reviews" },
+  // Developer listings for the Renderspace API, MCP server and CLI.
+  { key: "postman", kind: "developer", name: "Postman", url: "https://www.postman.com/renderspace-ai" },
+  { key: "rapidapi", kind: "developer", name: "RapidAPI", url: "https://rapidapi.com/guju9898/api/renderspace" },
+  { key: "npm", kind: "developer", name: "npm", url: "https://www.npmjs.com/package/renderspace-cli" },
+  { key: "github", kind: "developer", name: "GitHub", url: "https://github.com/guju9898/renderspace-mcp" },
+  { key: "cursor", kind: "developer", name: "Cursor Directory", url: "https://cursor.directory/plugins/renderspace" },
+  { key: "lobehub", kind: "developer", name: "LobeHub", url: "https://lobehub.com/mcp/guju9898-renderspace-mcp" },
 ] as const
 
 export const LIVE_PROFILES = SOCIAL_PROFILES.filter((p) => p.url.length > 0)

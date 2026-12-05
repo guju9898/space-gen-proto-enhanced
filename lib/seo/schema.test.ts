@@ -57,6 +57,12 @@ describe("organization", () => {
       "https://www.instagram.com/renderspace_ai/",
       "https://www.capterra.com/p/10269272/Renderspace/",
       "https://www.g2.com/products/renderspace/reviews",
+      "https://www.postman.com/renderspace-ai",
+      "https://rapidapi.com/guju9898/api/renderspace",
+      "https://www.npmjs.com/package/renderspace-cli",
+      "https://github.com/guju9898/renderspace-mcp",
+      "https://cursor.directory/plugins/renderspace",
+      "https://lobehub.com/mcp/guju9898-renderspace-mcp",
     ]
     assert.deepEqual(org.founder, { "@type": "Person", name: "KeSean Fallon" })
     assert.deepEqual([...SITE.sameAs], sameAs)
