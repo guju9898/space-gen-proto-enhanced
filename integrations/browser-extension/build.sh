@@ -10,7 +10,7 @@ cp manifest.json dist/chrome/manifest.json
 node -e '
 const m = require("./manifest.json")
 m.background = { scripts: ["background.js"] }
-m.browser_specific_settings = { gecko: { id: "render@renderspace.ai", strict_min_version: "121.0", data_collection_permissions: { required: ["websiteContent"] } } }
+m.browser_specific_settings = { gecko: { id: "render@renderspace.ai", strict_min_version: "121.0", data_collection_permissions: { required: ["websiteContent", "authenticationInfo"] } } }
 require("fs").writeFileSync("dist/firefox/manifest.json", JSON.stringify(m, null, 2))
 '
 (cd dist/chrome && zip -qr ../renderspace-chrome-edge.zip .)
