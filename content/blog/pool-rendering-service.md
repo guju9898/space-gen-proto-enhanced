@@ -6,7 +6,7 @@ description: "How pool builders should choose a pool rendering service: render t
 excerpt: "What kinds of pool rendering services exist, why rendering the client's own backyard matters, when the concept should show up in the sale, and how to use a done-for-you pack."
 category: Use case
 datePublished: 2026-11-30
-dateModified: 2026-11-30
+dateModified: 2026-12-07
 author: KeSean Fallon
 featuredImage: /landing/renders/exterior-hero-01.jpg
 featuredImageAlt: "Concept rendering of a stone house with a long rectangular pool and a pale stone deck"
@@ -85,6 +85,10 @@ Once they settled on a direction, I'd use the approved concept in the proposal, 
 For more on choosing tools, see [what pool contractors should look for in AI rendering software](/blog/ai-rendering-software-for-pool-contractors) and how photo-based concepts compare in [Pool Studio vs AI rendering](/blog/pool-studio-alternative).
 
 ## Frequently asked questions
+
+### What is a pool design rendering?
+
+A pool design rendering is a photorealistic image of a proposed swimming pool, with its coping, decking and surroundings, shown before construction. Renderspace makes one from a phone photo of the client's backyard in about 30 seconds. It is for presentation, not a construction plan.
 
 ### How much does a pool rendering service cost?
 

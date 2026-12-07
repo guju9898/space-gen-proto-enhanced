@@ -6,7 +6,7 @@ description: "Front yard landscape design from a photo: show homeowners their ow
 excerpt: "How to show homeowners a new front yard on their own house before the quote: what the concept should show, matching the region, and how to take the photo."
 category: Use case
 datePublished: 2026-11-04
-dateModified: 2026-11-04
+dateModified: 2026-12-07
 author: KeSean Fallon
 featuredImage: /landing/renders/renderspace-exterior-02.webp
 featuredImageAlt: "Concept of a single-story brick home with a curving gravel path, a new lawn and mixed shrub borders"
@@ -88,6 +88,10 @@ I'd show the homeowner both versions against their actual house and ask what fee
 Once the visual direction is settled, the contractor can develop the planting plan, measurements and actual construction specifications.
 
 ## Frequently asked questions
+
+### Can AI make a landscape rendering from a photo?
+
+Yes. Take a phone photo of the yard, pick a style or describe the plants and hardscape you want, and Renderspace returns a photorealistic landscape concept of that same yard in about 30 seconds. Use it to agree on a direction with the client; it is not a planting plan or construction drawing.
 
 ### Can I design a front yard from a photo of the house?
 

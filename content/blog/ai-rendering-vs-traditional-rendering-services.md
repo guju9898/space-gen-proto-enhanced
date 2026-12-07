@@ -20,6 +20,8 @@ relatedSlugs:
 
 **Short answer:** AI-assisted rendering fits early concepts on a live estimate, when you need to show a direction fast and change one thing at a time. A traditional rendering service fits when you want a human-produced, revised presentation set and have lead time.
 
+**What is AI rendering?** AI rendering means using an AI model to turn a photo or a written description into a photorealistic image of a proposed design. Traditional rendering means an artist builds, lights and renders a 3D scene, which takes longer and is usually priced per project or per revision round.
+
 Someone will tell you AI rendering makes traditional studios obsolete. Someone else will tell you AI cannot be trusted for anything that matters. Both are selling something. Neither is giving you the full picture.
 
 Contractors do not need a winner of a technology debate. You need to know which production model fits a given job — early concept on a live estimate, a batch of options for a packed week, or a presentation package for a design-review submission. Here is an honest comparison on dimensions Renderspace can actually substantiate.
