@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server"
 import { cookies } from "next/headers"
+import type { User } from "@supabase/supabase-js"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { upsertLoopsContact, sendLoopsEvent } from "@/lib/loops"
 import { trySafeLocalReturnPath } from "@/lib/auth/safe-return-path"
+import {
+  classifyAuthAnalytics,
+  encodeGa4AuthCookie,
+  GA4_AUTH_COOKIE,
+} from "@/lib/analytics/ga4-events"
 
 /**
  * Redirect destination after successful auth.
@@ -35,6 +41,20 @@ function sanitizeOAuthErrorMessage(
     .trim()
   const safe = cleaned.slice(0, 160)
   return safe || "OAuth sign-in failed"
+}
+
+function withGa4AuthCookie(response: NextResponse, user: User | null): NextResponse {
+  if (!user) return response
+  const value = encodeGa4AuthCookie(classifyAuthAnalytics(user))
+  if (!value) return response
+  response.cookies.set(GA4_AUTH_COOKIE, value, {
+    path: "/",
+    maxAge: 120,
+    sameSite: "lax",
+    httpOnly: false,
+    secure: process.env.NODE_ENV === "production",
+  })
+  return response
 }
 
 function redirectAuthFailure(
@@ -92,8 +112,7 @@ export async function GET(request: Request) {
 
     let error: { message?: string } | null = null
     let flowUsed: "token_hash" | "code" | null = null
-    let authUser: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null =
-      null
+    let authUser: User | null = null
 
     // B. Magic link / email OTP
     if (token_hash) {
@@ -162,7 +181,7 @@ export async function GET(request: Request) {
       expires: new Date(0),
     })
 
-    return response
+    return withGa4AuthCookie(response, authUser)
   } catch (err) {
     console.error("[auth/callback] Unexpected failure", {
       message: err instanceof Error ? err.message.slice(0, 200) : "unknown",
