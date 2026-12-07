@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { buildPurchaseEvent } from "@/lib/analytics/ga4-events"
 import { emitPurchaseOnce } from "@/lib/analytics/gtag-client"
 
-const CHECKOUT_SESSION_RE = /^cs_[A-Za-z0-9]+$/
+const CHECKOUT_SESSION_RE = /^cs_[A-Za-z0-9_]+$/
 
 /**
  * Subscription checkout returns to /studio?billing=success&session_id=cs_...
@@ -13,8 +13,8 @@ const CHECKOUT_SESSION_RE = /^cs_[A-Za-z0-9]+$/
  */
 export function Ga4CheckoutPurchase() {
   const searchParams = useSearchParams()
-  const billing = searchParams.get("billing")
-  const sessionId = searchParams.get("session_id")
+  const billing = searchParams?.get("billing")
+  const sessionId = searchParams?.get("session_id")
 
   useEffect(() => {
     if (billing !== "success" || !sessionId || !CHECKOUT_SESSION_RE.test(sessionId)) return

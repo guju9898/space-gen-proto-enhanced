@@ -5,7 +5,7 @@ import { purchaseEventFromCheckoutSession } from "@/lib/analytics/ga4-events"
 
 export const runtime = "nodejs"
 
-const CHECKOUT_SESSION_RE = /^cs_[A-Za-z0-9]+$/
+const CHECKOUT_SESSION_RE = /^cs_[A-Za-z0-9_]+$/
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY

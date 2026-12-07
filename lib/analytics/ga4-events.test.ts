@@ -44,6 +44,17 @@ describe("auth analytics classification", () => {
     assert.deepEqual(event, { event: "sign_up", method: "google" })
   })
 
+  it("does not treat a sign-in a few seconds later as sign_up", () => {
+    const event = classifyAuthAnalytics(
+      identity({
+        email_confirmed_at: "2026-12-07T12:00:00.000Z",
+        last_sign_in_at: "2026-12-07T12:00:10.000Z",
+      }),
+      Date.parse("2026-12-07T12:00:10.000Z")
+    )
+    assert.equal(event.event, "login")
+  })
+
   it("does not treat a later sign-in as sign_up", () => {
     const event = classifyAuthAnalytics(
       identity({

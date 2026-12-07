@@ -3,7 +3,7 @@ import { cookies } from "next/headers"
 import type { User } from "@supabase/supabase-js"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { upsertLoopsContact, sendLoopsEvent } from "@/lib/loops"
-import { trySafeLocalReturnPath } from "@/lib/auth/safe-return-path"
+import { redirectToLocalPath, trySafeLocalReturnPath } from "@/lib/auth/safe-return-path"
 import {
   classifyAuthAnalytics,
   encodeGa4AuthCookie,
@@ -173,7 +173,7 @@ export async function GET(request: Request) {
     })
 
     const redirectPath = await getRedirectPath(request)
-    const redirectUrl = new URL(redirectPath, request.url)
+    const redirectUrl = redirectToLocalPath(request, redirectPath)
     const response = NextResponse.redirect(redirectUrl)
 
     response.cookies.set("auth_redirect_next", "", {

@@ -9,8 +9,12 @@ import { PLANS } from "@/lib/seo/facts"
 
 export const GA4_AUTH_COOKIE = "rs_ga_auth"
 
-/** First verification writes email_confirmed_at and last_sign_in_at together. */
-export const NEW_ACCOUNT_WINDOW_MS = 60_000
+/**
+ * First verification writes email_confirmed_at and last_sign_in_at a few
+ * milliseconds apart. A later sign-in moves only last_sign_in_at, so the
+ * window stays inside a single auth request.
+ */
+export const NEW_ACCOUNT_WINDOW_MS = 2_000
 
 /** Last sign-in must belong to this request, not a stale equal pair of timestamps. */
 export const NEW_ACCOUNT_RECENCY_MS = 10 * 60_000

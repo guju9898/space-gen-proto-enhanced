@@ -7,6 +7,7 @@ import {
   encodeGa4AuthCookie,
   GA4_AUTH_COOKIE,
 } from "@/lib/analytics/ga4-events"
+import { redirectToLocalPath } from "@/lib/auth/safe-return-path"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${origin}/auth/login?error=auth_confirm_failed`)
   }
 
-  const response = NextResponse.redirect(`${origin}${next}`)
+  const response = NextResponse.redirect(redirectToLocalPath(request, next))
   const cookieValue = data.user ? encodeGa4AuthCookie(classifyAuthAnalytics(data.user)) : null
   if (cookieValue) {
     response.cookies.set(GA4_AUTH_COOKIE, cookieValue, {

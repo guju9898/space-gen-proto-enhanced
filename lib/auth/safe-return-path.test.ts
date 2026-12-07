@@ -3,6 +3,7 @@ import { describe, it } from "node:test"
 import {
   SAFE_LOCAL_RETURN_PATH_FALLBACK,
   buildLoginRedirectHref,
+  redirectToLocalPath,
   safeLocalReturnPath,
   trySafeLocalReturnPath,
 } from "./safe-return-path"
@@ -54,6 +55,27 @@ describe("trySafeLocalReturnPath / safeLocalReturnPath", () => {
   it("falls back for null/undefined", () => {
     assert.equal(safeLocalReturnPath(null), SAFE_LOCAL_RETURN_PATH_FALLBACK)
     assert.equal(safeLocalReturnPath(undefined), SAFE_LOCAL_RETURN_PATH_FALLBACK)
+  })
+})
+
+describe("redirectToLocalPath", () => {
+  it("keeps a loopback redirect on the host the browser used", () => {
+    const request = {
+      url: "http://localhost:3000/auth/callback?code=1",
+      headers: { get: (name: string) => (name === "host" ? "127.0.0.1:3000" : null) },
+    }
+    assert.equal(
+      redirectToLocalPath(request, "/studio/exterior").href,
+      "http://127.0.0.1:3000/studio/exterior"
+    )
+  })
+
+  it("ignores a non-loopback host header", () => {
+    const request = {
+      url: "https://www.renderspace.ai/auth/callback",
+      headers: { get: (name: string) => (name === "host" ? "evil.example" : null) },
+    }
+    assert.equal(redirectToLocalPath(request, "/studio/exterior").host, "www.renderspace.ai")
   })
 })
 
