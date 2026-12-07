@@ -132,7 +132,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const successUrl = `${origin}/studio?billing=success`
+    const successUrl = `${origin}/studio?billing=success&session_id={CHECKOUT_SESSION_ID}`
     const cancelUrl = `${origin}/onboarding?step=3&billing=cancel`
 
     // DEBUG LOG (temporary - remove after verification)

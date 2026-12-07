@@ -36,6 +36,30 @@ export function trySafeLocalReturnPath(
   return path
 }
 
+const LOOPBACK_HOST = /^(127\.0\.0\.1|localhost|0\.0\.0\.0)(:\d+)?$/
+
+/**
+ * Build an absolute redirect on the host the browser actually used.
+ * Next can report a loopback request as `localhost` while the browser
+ * called `127.0.0.1`, and a redirect to the other name drops cookies.
+ */
+export function redirectToLocalPath(
+  request: { url: string; headers: { get(name: string): string | null } },
+  path: string
+): URL {
+  const current = new URL(request.url)
+  const headerHost = request.headers.get("host")?.trim() ?? ""
+  if (
+    headerHost &&
+    headerHost !== current.host &&
+    LOOPBACK_HOST.test(headerHost) &&
+    LOOPBACK_HOST.test(current.host)
+  ) {
+    current.host = headerHost
+  }
+  return new URL(path, current.origin)
+}
+
 /** Validated local path, or fallback when invalid/missing. */
 export function safeLocalReturnPath(
   raw: string | null | undefined,

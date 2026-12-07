@@ -13,6 +13,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { CheckCircle2, AlertTriangle, Clock, LifeBuoy } from "lucide-react"
 import { HumanPolishSuccessAnalytics } from "@/components/human-polish/success/HumanPolishSuccessAnalytics"
+import { Ga4PurchaseBeacon } from "@/components/analytics/Ga4PurchaseBeacon"
+import { buildPurchaseEvent, type Ga4PurchaseEvent } from "@/lib/analytics/ga4-events"
 import { getHumanPolishStripe, HUMAN_POLISH_PRODUCT_TYPE } from "@/lib/human-polish/stripe"
 import { getHumanPolishSupabaseService } from "@/lib/human-polish/supabase"
 import { getDeliveryTarget } from "@/lib/human-polish/config"
@@ -45,6 +47,7 @@ type SuccessView =
       pkg: HumanPolishPackage
       promotionType: HumanPolishPromotionType
       deliveryTarget: string | null
+      purchase: Ga4PurchaseEvent | null
     }
 
 async function resolveSession(sessionId: string | undefined): Promise<SuccessView> {
@@ -107,6 +110,15 @@ async function resolveSession(sessionId: string | undefined): Promise<SuccessVie
         ? rowPromo
         : "none"
 
+    const paymentIntentId =
+      typeof session.payment_intent === "string" ? session.payment_intent : null
+    const purchase = buildPurchaseEvent({
+      transactionId: paymentIntentId || session.id,
+      amountCents: session.amount_total,
+      currency: session.currency,
+      itemName: `${HUMAN_POLISH_SERVICE_FAMILY_LABELS[family]}: ${HUMAN_POLISH_PACKAGE_LABELS[pkg]}`,
+    })
+
     return {
       ok: true,
       sessionId: session.id,
@@ -115,6 +127,7 @@ async function resolveSession(sessionId: string | undefined): Promise<SuccessVie
       pkg,
       promotionType,
       deliveryTarget: getDeliveryTarget(family, pkg),
+      purchase,
     }
   } catch {
     return { ok: false, reason: "unverified" }
@@ -140,6 +153,14 @@ export default async function HumanPolishSuccessPage({
               pkg={view.pkg}
               promotionType={view.promotionType}
             />
+            {view.purchase ? (
+              <Ga4PurchaseBeacon
+                transactionId={view.purchase.transaction_id}
+                value={view.purchase.value}
+                currency={view.purchase.currency}
+                itemName={view.purchase.items[0].item_name}
+              />
+            ) : null}
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-9 w-9 text-emerald-400" />
               <h1 className="text-3xl font-bold">Payment received</h1>

@@ -2,6 +2,12 @@ import { NextResponse } from "next/server"
 import { cookies } from "next/headers"
 import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs"
 import type { EmailOtpType } from "@supabase/supabase-js"
+import {
+  classifyAuthAnalytics,
+  encodeGa4AuthCookie,
+  GA4_AUTH_COOKIE,
+} from "@/lib/analytics/ga4-events"
+import { redirectToLocalPath } from "@/lib/auth/safe-return-path"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
@@ -18,7 +24,7 @@ export async function GET(request: Request) {
 
   const supabase = createRouteHandlerClient({ cookies })
 
-  const { error } = await supabase.auth.verifyOtp({
+  const { data, error } = await supabase.auth.verifyOtp({
     token_hash,
     type,
   })
@@ -28,6 +34,17 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${origin}/auth/login?error=auth_confirm_failed`)
   }
 
-  return NextResponse.redirect(`${origin}${next}`)
+  const response = NextResponse.redirect(redirectToLocalPath(request, next))
+  const cookieValue = data.user ? encodeGa4AuthCookie(classifyAuthAnalytics(data.user)) : null
+  if (cookieValue) {
+    response.cookies.set(GA4_AUTH_COOKIE, cookieValue, {
+      path: "/",
+      maxAge: 120,
+      sameSite: "lax",
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+    })
+  }
+  return response
 }
 

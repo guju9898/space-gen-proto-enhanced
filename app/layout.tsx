@@ -15,6 +15,8 @@ import Script from "next/script"
 import { getBlogSiteOrigin } from "@/lib/blog/site"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { siteGraphLd } from "@/lib/seo/schema"
+import { Ga4AuthEvents } from "@/components/analytics/Ga4AuthEvents"
+import { Ga4CheckoutPurchase } from "@/components/analytics/Ga4CheckoutPurchase"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -59,7 +61,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-95W8Z5DE2P');
+            gtag('config', 'G-95W8Z5DE2P'${process.env.NODE_ENV === "development" ? ", { debug_mode: true }" : ""});
           `}
         </Script>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
@@ -71,6 +73,10 @@ export default function RootLayout({
                   <LoginModalWrapper />
                 </Suspense>
                 <CheckoutResume />
+                <Ga4AuthEvents />
+                <Suspense fallback={null}>
+                  <Ga4CheckoutPurchase />
+                </Suspense>
                 <Suspense fallback={null}>
                   <IntroModal />
                 </Suspense>
