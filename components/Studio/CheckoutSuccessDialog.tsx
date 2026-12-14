@@ -6,6 +6,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
 import { CheckCircle2 } from "lucide-react"
+import { trackPurchase } from "@/lib/analytics/ga4"
+import { CATALOG, type PlanCode, dollarsFromCents } from "@/lib/pricing/catalog"
 
 export function CheckoutSuccessDialog() {
   const router = useRouter()
@@ -50,39 +52,61 @@ export function CheckoutSuccessDialog() {
 
         const { data: profile } = await supabase
           .from("profiles")
-          .select("current_plan, subscription_status")
+          .select("current_plan, subscription_status, stripe_subscription_id")
           .eq("id", user.id)
           .single()
 
         // Only show if user has a paid/trial plan
-        const isPaid = profile?.current_plan && 
-                      ["professional", "business", "intro"].includes(profile.current_plan) &&
-                      (profile.subscription_status === "active" ||
-                        profile.subscription_status === "trialing")
+        const planCode = profile?.current_plan as PlanCode | undefined
+        const isPaid = planCode && 
+                      ["professional", "business", "intro"].includes(planCode) &&
+                      (profile?.subscription_status === "active" ||
+                        profile?.subscription_status === "trialing")
 
         if (isPaid) {
           setHasPaidPlan(true)
           setIsOpen(true)
           // Mark as shown in sessionStorage
           sessionStorage.setItem("checkout_success_shown", "true")
+          // Fire GA4 purchase event
+          const catalogPlan = CATALOG[planCode]
+          if (catalogPlan && profile?.stripe_subscription_id) {
+            trackPurchase({
+              transaction_id: profile.stripe_subscription_id,
+              value: dollarsFromCents(catalogPlan.amountCents),
+              currency: "USD",
+              items: [{ item_name: catalogPlan.name }],
+            })
+          }
         } else {
           // Webhook may not have processed yet, wait a bit and retry once
           setTimeout(async () => {
             const { data: retryProfile } = await supabase
               .from("profiles")
-              .select("current_plan, subscription_status")
+              .select("current_plan, subscription_status, stripe_subscription_id")
               .eq("id", user.id)
               .single()
 
-            const isPaidRetry = retryProfile?.current_plan && 
-                              ["professional", "business", "intro"].includes(retryProfile.current_plan) &&
-                              (retryProfile.subscription_status === "active" ||
-                                retryProfile.subscription_status === "trialing")
+            const retryPlanCode = retryProfile?.current_plan as PlanCode | undefined
+            const isPaidRetry = retryPlanCode && 
+                              ["professional", "business", "intro"].includes(retryPlanCode) &&
+                              (retryProfile?.subscription_status === "active" ||
+                                retryProfile?.subscription_status === "trialing")
 
             if (isPaidRetry) {
               setHasPaidPlan(true)
               setIsOpen(true)
               sessionStorage.setItem("checkout_success_shown", "true")
+              // Fire GA4 purchase event
+              const catalogPlan = CATALOG[retryPlanCode]
+              if (catalogPlan && retryProfile?.stripe_subscription_id) {
+                trackPurchase({
+                  transaction_id: retryProfile.stripe_subscription_id,
+                  value: dollarsFromCents(catalogPlan.amountCents),
+                  currency: "USD",
+                  items: [{ item_name: catalogPlan.name }],
+                })
+              }
             }
             setIsChecking(false)
           }, 2000)
