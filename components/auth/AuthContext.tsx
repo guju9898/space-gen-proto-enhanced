@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react"
 import { createClient } from "@/lib/supabase/client"
 import type { User } from "@supabase/supabase-js"
+import { trackSignUp, trackLogin, detectAuthMethod, isNewUser } from "@/lib/analytics/ga4"
 
 export type AuthStatus = "initializing" | "unauthenticated" | "authenticated"
 
@@ -44,6 +45,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null)
       if (session?.user && (event === "INITIAL_SESSION" || event === "SIGNED_IN")) {
         supabase.from("profiles").upsert({ id: session.user.id }, { onConflict: "id", ignoreDuplicates: true })
+      }
+      if (session?.user && event === "SIGNED_IN") {
+        const method = detectAuthMethod(session.user)
+        if (isNewUser(session.user.created_at)) {
+          trackSignUp(session.user.id, method)
+        } else {
+          trackLogin(method)
+        }
       }
     })
     return () => subscription.unsubscribe()
