@@ -33,7 +33,13 @@ async function handle(msg) {
       return isRequest && reply(id, {})
     case "tools/list":
       return reply(id, {
-        tools: TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema })),
+        tools: TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({
+          name,
+          title,
+          description,
+          inputSchema,
+          annotations,
+        })),
       })
     case "tools/call": {
       const name = params.name

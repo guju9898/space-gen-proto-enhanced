@@ -8,6 +8,7 @@ import {
   touchApiKey,
   type ApiKeyRow,
 } from "@/lib/api/v1/keys"
+import { oauthAccessExpired } from "@/lib/oauth/store"
 import { checkPublicApiRateLimit, rateLimitHeaders } from "@/lib/api/v1/rateLimit"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 
@@ -47,7 +48,7 @@ export async function requireApiKeyAuth(request: Request): Promise<
   }
 
   const apiKey = await lookupApiKey(db, token)
-  if (!apiKey) {
+  if (!apiKey || (await oauthAccessExpired(db, apiKey.key_hash))) {
     return { ok: false, response: apiError("unauthorized", "Invalid or revoked API key.") }
   }
 

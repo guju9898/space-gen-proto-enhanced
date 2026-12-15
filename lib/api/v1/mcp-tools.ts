@@ -14,9 +14,17 @@ export type McpJsonSchema = {
   additionalProperties?: boolean
 }
 
+export type McpToolAnnotations = {
+  readOnlyHint: boolean
+  destructiveHint: boolean
+  openWorldHint: boolean
+}
+
 export type McpToolDescriptor = {
   name: McpToolName
+  title: string
   description: string
+  annotations: McpToolAnnotations
   method: "GET" | "POST"
   /** Path relative to /api/v1 */
   path: string
@@ -26,6 +34,8 @@ export type McpToolDescriptor = {
 export const MCP_TOOLS: readonly McpToolDescriptor[] = [
   {
     name: "create_render",
+    title: "Create Render",
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
     description:
       `Create a photorealistic landscape, exterior, or interior concept from a job-site photo URL. Synchronous; charges ${API_RENDER_CREDIT_COST} credits on success. Returns image_url when completed.`,
     method: "POST",
@@ -72,6 +82,8 @@ export const MCP_TOOLS: readonly McpToolDescriptor[] = [
   },
   {
     name: "get_render",
+    title: "Get Render",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: "Fetch a single render by id (UUID).",
     method: "GET",
     path: "/renders/{id}",
@@ -90,6 +102,8 @@ export const MCP_TOOLS: readonly McpToolDescriptor[] = [
   },
   {
     name: "list_renders",
+    title: "List Renders",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: "List recent renders for the API key owner (newest first).",
     method: "GET",
     path: "/renders",
@@ -109,6 +123,8 @@ export const MCP_TOOLS: readonly McpToolDescriptor[] = [
   },
   {
     name: "get_credits",
+    title: "Get Credits",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description:
       `Return remaining credits and plan for the API key owner. Does not consume credits. API renders cost ${API_RENDER_CREDIT_COST} credits each.`,
     method: "GET",

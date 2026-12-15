@@ -47,6 +47,7 @@ export async function proxy(
   }
 
   const isStudio = pathname.startsWith("/studio")
+  const isOAuthConsent = pathname.startsWith("/oauth")
   const isDemo = request.nextUrl.searchParams.get("demo") === "true"
 
   const experiment = decideHomeExperiment({
@@ -68,7 +69,7 @@ export async function proxy(
 
   // Refresh expired Supabase sessions for Studio (including /studio/projects/*)
   // before other cookie writes, so setAll can replace `res` safely.
-  if (isStudio) {
+  if (isStudio || isOAuthConsent) {
     res = await updateSession(request, res, {
       requestHeaders,
       createClient: hooks?.createClient,

@@ -13,7 +13,8 @@ export function config(env = process.env) {
 export const TOOLS = [
   {
     name: "create_render",
-    title: "Create a render",
+    title: "Create Render",
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
     description:
       "Turn a job-site photo into a photorealistic design concept (pool, patio, outdoor kitchen, landscape, exterior or interior) in about 30 seconds. Charges 2 Renderspace credits on success. Returns the render with image_url.",
     inputSchema: {
@@ -40,7 +41,8 @@ export const TOOLS = [
   },
   {
     name: "get_render",
-    title: "Get a render",
+    title: "Get Render",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: "Fetch one render by its id.",
     inputSchema: {
       type: "object",
@@ -53,7 +55,8 @@ export const TOOLS = [
   },
   {
     name: "list_renders",
-    title: "List renders",
+    title: "List Renders",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: "List your most recent renders, newest first.",
     inputSchema: {
       type: "object",
@@ -65,7 +68,8 @@ export const TOOLS = [
   },
   {
     name: "get_credits",
-    title: "Get credits",
+    title: "Get Credits",
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: "Show remaining Renderspace credits and plan. Free; does not use credits.",
     inputSchema: { type: "object", additionalProperties: false, properties: {} },
     method: "GET",

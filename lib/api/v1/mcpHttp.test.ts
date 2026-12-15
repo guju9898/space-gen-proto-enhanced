@@ -13,8 +13,18 @@ test("initialize negotiates a supported protocol version", async () => {
 
 test("tools/list returns the four public API tools", async () => {
   const r = await handleMcpMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" }, noCall)
-  const names = (r!.result as { tools: { name: string }[] }).tools.map((t) => t.name).sort()
+  const tools = (r!.result as { tools: { name: string; title: string; annotations: Record<string, boolean> }[] }).tools
+  const names = tools.map((t) => t.name).sort()
   assert.deepEqual(names, ["create_render", "get_credits", "get_render", "list_renders"])
+  const byName = Object.fromEntries(tools.map((tool) => [tool.name, tool]))
+  assert.equal(byName.create_render.title, "Create Render")
+  assert.deepEqual(byName.create_render.annotations, { readOnlyHint: false, destructiveHint: false, openWorldHint: true })
+  assert.equal(byName.get_render.title, "Get Render")
+  assert.deepEqual(byName.get_render.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false })
+  assert.equal(byName.list_renders.title, "List Renders")
+  assert.deepEqual(byName.list_renders.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false })
+  assert.equal(byName.get_credits.title, "Get Credits")
+  assert.deepEqual(byName.get_credits.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false })
 })
 
 test("notifications get no response; unknown methods get -32601", async () => {

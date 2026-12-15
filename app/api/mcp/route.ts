@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { corsPreflight, withCors } from "@/lib/api/v1/cors"
 import { handleMcpMessage, restRequestFor, type JsonRpcMessage } from "@/lib/api/v1/mcpHttp"
+import { issuerFromRequest, wwwAuthenticate } from "@/lib/oauth/mcp"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -8,8 +9,9 @@ export const maxDuration = 300
 
 /**
  * POST /api/mcp — hosted Renderspace MCP server (Streamable HTTP, stateless).
- * Auth: the caller's Renderspace API key as `Authorization: Bearer rs_live_…` (or `X-API-Key`).
- * Tool calls are forwarded to /api/v1 with that key, so credits and limits are unchanged.
+ * Auth: Renderspace API key (`Bearer rs_live_…` or `X-API-Key`) or an OAuth access token
+ * from /oauth/token (also an rs_live_ key). Tool calls are forwarded to /api/v1.
+ * tools/list is public. tools/call without credentials is 401 plus OAuth discovery.
  */
 export async function OPTIONS(request: Request) {
   return corsPreflight(request, ["POST", "GET", "OPTIONS"])
@@ -65,6 +67,25 @@ export async function POST(request: Request) {
   }
 
   const messages = (Array.isArray(payload) ? payload : [payload]) as JsonRpcMessage[]
+  const callsTool = messages.some((message) => message.method === "tools/call")
+  if (callsTool && !authHeader && !apiKeyHeader) {
+    const issuer = issuerFromRequest(request)
+    const id = messages.find((message) => message.method === "tools/call")?.id ?? null
+    return withCors(
+      request,
+      NextResponse.json(
+        { jsonrpc: "2.0", id, error: { code: -32001, message: "Unauthorized" } },
+        {
+          status: 401,
+          headers: {
+            "WWW-Authenticate": wwwAuthenticate(issuer),
+            "Cache-Control": "no-store",
+          },
+        }
+      )
+    )
+  }
+
   const responses = (await Promise.all(messages.map((m) => handleMcpMessage(m, call)))).filter(Boolean)
 
   if (responses.length === 0) return withCors(request, new NextResponse(null, { status: 202 }))

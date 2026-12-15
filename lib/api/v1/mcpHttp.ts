@@ -57,7 +57,13 @@ export async function handleMcpMessage(msg: JsonRpcMessage, call: ToolCaller): P
       return ok(id, {})
     case "tools/list":
       return ok(id, {
-        tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })),
+        tools: MCP_TOOLS.map((t) => ({
+          name: t.name,
+          title: t.title,
+          description: t.description,
+          inputSchema: t.inputSchema,
+          annotations: t.annotations,
+        })),
       })
     case "tools/call": {
       const name = String(params.name ?? "") as McpToolName
