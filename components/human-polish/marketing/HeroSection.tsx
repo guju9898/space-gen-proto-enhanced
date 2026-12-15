@@ -36,7 +36,7 @@ export function HeroSection({ onSelectFamily }: HeroSectionProps) {
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           Prefer self-serve exploration?{" "}
-          <Link href="/studio/exterior?demo=true" className="text-white underline-offset-4 hover:underline">
+          <Link href="/studio/landscape?demo=true" className="text-white underline-offset-4 hover:underline">
             Try Renderspace free
           </Link>
         </p>

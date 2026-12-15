@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { StudioLayout } from "@/components/Studio/StudioLayout"
 import { FormPanel } from "@/components/Studio/FormPanel"
 import { RequestSummary } from "@/components/Studio/RequestSummary"
@@ -44,7 +44,7 @@ import { getCreditErrorMessage } from "@/lib/usage/errorMessages"
 import { StudioCreditBadge } from "@/components/Studio/StudioCreditBadge"
 import { useAuth } from "@/components/auth/AuthContext"
 import { usePathname, useSearchParams } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+import { uploadJobSitePhoto } from "@/components/Studio/uploadJobSitePhoto"
 import { DemoEmailGate } from "@/components/demo/DemoEmailGate"
 import { DemoLimitModal } from "@/components/demo/DemoLimitModal"
 import { DemoResultBar } from "@/components/demo/DemoResultBar"
@@ -75,9 +75,6 @@ const surroundingEnvironmentOptions = [
   { value: "rural", label: "Rural", icon: Building2 }
 ]
 
-const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const
-const MAX_IMAGE_SIZE = 10 * 1024 * 1024
-
 interface ImageState {
   file: File | null;
   previewUrl: string | null;
@@ -105,6 +102,9 @@ export default function ExteriorStudioPage() {
     uploadedUrl: null
   })
   const [isUploading, setIsUploading] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [photoName, setPhotoName] = useState<string | null>(null)
+  const renderLock = useRef(false)
   const [advancedControlsOpen, setAdvancedControlsOpen] = useState(false)
   const [creditsRemaining, setCreditsRemaining] = useState<number | null>(null)
   const [demoEmail, setDemoEmail] = useState<string | null>(null)
@@ -202,62 +202,33 @@ export default function ExteriorStudioPage() {
   }
 
   const handleImageUpload = async (file: File, previewUrl: string) => {
+    if (imageState?.previewUrl?.startsWith("blob:")) {
+      URL.revokeObjectURL(imageState.previewUrl)
+    }
+    setError(null)
+    setUploadError(null)
+    setIsUploading(true)
+    setPhotoName(file.name)
+    setImageState({ file, previewUrl, uploadedUrl: null })
     try {
-      if (!ALLOWED_IMAGE_TYPES.includes(file.type as (typeof ALLOWED_IMAGE_TYPES)[number])) {
-        setError("Please upload JPG, PNG, or WEBP images.")
-        return
-      }
-      if (file.size > MAX_IMAGE_SIZE) {
-        setError("Image must be under 10MB.")
-        return
-      }
-
-      if (imageState?.previewUrl?.startsWith("blob:")) {
-        URL.revokeObjectURL(imageState.previewUrl)
-      }
-
-      setError(null)
-      setIsUploading(true)
-
-      const fileExt = file.name.split(".").pop() || "jpg"
-      const fileName = `${Date.now()}.${fileExt}`
-      const supabase = createClient()
-
-      const { error: uploadError } = await supabase.storage
-        .from("reference-images")
-        .upload(fileName, file, {
-          contentType: file.type,
-          cacheControl: "3600",
-          upsert: false
-        })
-
-      if (uploadError) throw uploadError
-
-      const { data: publicUrlData } = supabase.storage
-        .from("reference-images")
-        .getPublicUrl(fileName)
-
-      const imageUrl = publicUrlData.publicUrl
-      if (!imageUrl?.startsWith("http")) throw new Error("Invalid upload URL")
-
+      const uploaded = await uploadJobSitePhoto(file)
       setNoPhotoMode(false)
-      setImageState({ file, previewUrl, uploadedUrl: imageUrl })
-      handleConfigChange("image")(imageUrl)
+      setPhotoName(uploaded.name || file.name)
+      setImageState({ file, previewUrl, uploadedUrl: uploaded.url })
+      handleConfigChange("image")(uploaded.url)
+      trackStudioEvent("photo_uploaded", { studio: "exterior", has_photo: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed. Please try again.")
-      setImageState({ file: null, previewUrl: null, uploadedUrl: null })
-      handleConfigChange("image")(null)
+      const message = err instanceof Error ? err.message : "The photo didn't upload. Try again."
+      setUploadError(message)
+      trackStudioEvent("upload_failed", { studio: "exterior", error_class: "upload" })
     } finally {
       setIsUploading(false)
     }
   }
 
   const handleRender = async () => {
+    if (renderLock.current || isRendering) return
     if (demoMode) {
-      if (!demoEmail) {
-        setShowEmailGate(true)
-        return
-      }
       if (rendersRemaining <= 0) {
         setShowLimitModal(true)
         return
@@ -273,8 +244,10 @@ export default function ExteriorStudioPage() {
     console.log('[GENERATOR] Using OpenRouter Nano Banana for exterior')
     setError(null)
     setIsRendering(true)
+    renderLock.current = true
     try {
       const renderId = crypto.randomUUID()
+      sessionStorage.setItem("rs_attempt_exterior", renderId)
       const renderConfig: Record<string, any> = {
         ...exteriorConfig,
         renderType: "exterior"
@@ -290,9 +263,9 @@ export default function ExteriorStudioPage() {
         renderType: "exterior",
         renderId,
       }
-      if (demoMode && demoEmail) {
+      if (demoMode) {
         body.demo = true
-        body.demoEmail = demoEmail
+        if (demoEmail) body.demoEmail = demoEmail
       }
 
       const response = await fetch('/api/generate-openrouter', {
@@ -347,6 +320,7 @@ export default function ExteriorStudioPage() {
       console.error('Error rendering design:', err)
       setError(err instanceof Error ? err.message : 'Failed to render design')
     } finally {
+      renderLock.current = false
       setIsRendering(false)
     }
   }
@@ -370,7 +344,7 @@ export default function ExteriorStudioPage() {
 
   const photoSection = (
         <FormSection
-          title={studioV2 ? "Site photo" : "Reference Image (Optional)"}
+          title="Your job-site photo"
           icon={ImageIcon}
           tips={studioV2 ? "Start here: a photo from where the homeowner will stand, in even daylight." : "Upload a real photo to anchor proportions and context. The AI will adapt your settings around this image."}
         >
@@ -420,7 +394,9 @@ export default function ExteriorStudioPage() {
               </label>
             </PhotoDropArea>
             <div className="text-xs text-muted-foreground space-y-1">
-              <p>Supported formats: JPG, PNG, WEBP</p>
+              <p>Supported formats: JPG, PNG, WEBP. Large photos are compressed. HEIC must be exported as a JPG.</p>
+              {photoName && <p className="text-foreground">{photoName}</p>}
+              {uploadError && <p className="text-sm text-destructive">{uploadError}</p>}
               <p>Max size: 10MB</p>
               <p>Higher resolution images produce better results.</p>
               <p>Avoid blurry, dark, or heavily compressed images.</p>
@@ -440,7 +416,7 @@ export default function ExteriorStudioPage() {
           hasPhoto={Boolean(imageState.previewUrl || imageState.uploadedUrl)}
           brief={exterior.presetBrief ?? ""}
         />
-        {studioV2 && photoSection}
+        {photoSection}
         <FormSection
           title="Building Settings"
           icon={Building2}
@@ -849,7 +825,6 @@ export default function ExteriorStudioPage() {
             )}
         </div>
 
-            {!studioV2 && photoSection}
 
 
         <div className="space-y-6">
@@ -1054,6 +1029,7 @@ export default function ExteriorStudioPage() {
         <>
           <DemoEmailGate
             open={showEmailGate}
+            onDismiss={() => setShowEmailGate(false)}
             onContinue={(email) => {
               setDemoEmail(email)
               setShowEmailGate(false)

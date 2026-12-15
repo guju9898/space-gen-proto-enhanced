@@ -58,7 +58,7 @@ export function HeroProofSection({ cityLabel, premiumHref, onClickPremium, onCli
             <ChevronRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/studio/exterior?demo=true"
+            href="/studio/landscape?demo=true"
             onClick={onClickDemo}
             className="inline-flex items-center gap-2 border border-white/30 hover:bg-white/10 transition-all text-white px-6 py-3 rounded-md font-medium w-full sm:w-auto justify-center"
           >

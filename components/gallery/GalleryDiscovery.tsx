@@ -66,7 +66,8 @@ function PresetCard({ preset }: { preset: DesignPreset }) {
           </div>
         ) : (
           <div className="aspect-[4/3] bg-gradient-to-br from-[#191f33] via-[#1d1430] to-[#2a1608] flex flex-col justify-end gap-2 p-4">
-            <p className="text-lg font-semibold text-white">{preset.style}</p>
+            <p className="text-xs uppercase tracking-wide text-white/70">Preview coming</p>
+            <p className="text-lg font-semibold text-white">{preset.title}</p>
             <p className="text-xs text-muted-foreground">{preset.features.slice(0, 3).join(" · ")}</p>
           </div>
         )}

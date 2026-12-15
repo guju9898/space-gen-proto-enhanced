@@ -16,7 +16,7 @@ info:
     fire-and-forget POSTs a signed JSON body with headers `X-Renderspace-Event`
     (`render.completed` | `render.failed`), `X-Renderspace-Timestamp` (unix seconds) and
     `X-Renderspace-Signature: sha256=<hex>` = HMAC-SHA256(secret, `<timestamp>.<raw body>`).
-    Reject deliveries whose timestamp is more than 5 minutes old. One attempt, no retries.
+    Reject deliveries whose timestamp is more than 5 minutes old. Failed deliveries are retried up to 3 times (immediately, then after 2s and 8s). Each attempt is signed.
     `POST /renders` remains synchronous for clients; webhook delivery never blocks or
     fails the render HTTP response. Async create mode is not in this phase.
 

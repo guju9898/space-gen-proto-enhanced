@@ -43,13 +43,26 @@ function isValidImageUrl(url: string | null | undefined): boolean {
   return false
 }
 
+const MODEL = "google/gemini-2.5-flash-image"
+const ATTEMPT_CAP = 3
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+function backoff(attempt: number): number {
+  return 400 * attempt + Math.floor(Math.random() * 300)
+}
+
 export async function generateImageFromOpenRouter(config: {
   prompt: string
   image?: string | null
   renderType: "exterior" | "landscape"
   /** Storage path inside the "renders" bucket. Defaults to renders/<type>/<timestamp>.png */
   filePath?: string
-}): Promise<string | null> {
+  /** Logged with the outcome. Never sent to the image model. */
+  attemptId?: string
+}, attempt = 1): Promise<string | null> {
   const apiKey = process.env.OPENROUTER_API_KEY
 
   if (!apiKey) {
@@ -75,7 +88,7 @@ export async function generateImageFromOpenRouter(config: {
       modalities: string[]
       stream: boolean
     } = {
-      model: "google/gemini-2.5-flash-image",
+      model: MODEL,
       messages: [
         {
           role: "user",
@@ -91,36 +104,48 @@ export async function generateImageFromOpenRouter(config: {
       stream: false
     }
 
-    console.log("📝 OpenRouter Request:", {
-      model: body.model,
-      hasImage: !!config.image,
-      promptLength: config.prompt.length,
-      modalities: body.modalities,
-      stream: body.stream
-    })
+    console.log("[generate] start", config.attemptId ?? "none", MODEL, attempt, Boolean(config.image))
 
     const apiUrl = "https://openrouter.ai/api/v1/chat/completions"
-    console.log("🌐 Calling OpenRouter API...")
-
-    const res = await fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://renderspace.ai",
-        "X-Title": "Renderspace AI"
-      },
-      body: JSON.stringify(body),
-    })
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 50_000)
+    let res: Response
+    try {
+      res = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://renderspace.ai",
+          "X-Title": "Renderspace AI"
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      })
+    } catch (error) {
+      clearTimeout(timer)
+      const timedOut = error instanceof Error && (error.name === "AbortError" || error.name === "TimeoutError")
+      console.error("[generate]", config.attemptId ?? "none", MODEL, timedOut ? "timeout" : "provider", attempt)
+      if (attempt < ATTEMPT_CAP) {
+        await wait(backoff(attempt))
+        return generateImageFromOpenRouter(config, attempt + 1)
+      }
+      return null
+    }
+    clearTimeout(timer)
 
     if (!res.ok) {
-      const errorText = await res.text()
-      console.error("❌ OpenRouter API error:", res.status, errorText)
+      console.error("[generate]", config.attemptId ?? "none", MODEL, res.status, attempt)
+      const quota = res.status === 402 || res.status === 403
+      const transient = res.status === 408 || res.status === 409 || res.status === 425 || res.status === 429 || res.status >= 500
+      if (!quota && transient && attempt < ATTEMPT_CAP) {
+        await wait(backoff(attempt))
+        return generateImageFromOpenRouter(config, attempt + 1)
+      }
       return null
     }
 
     const result = await res.json()
-    console.log("📥 OpenRouter API response:", result)
 
     const choice = result.choices?.[0]
     if (!choice) {
@@ -262,6 +287,10 @@ export async function generateImageFromOpenRouter(config: {
         console.error("❌ No image found in OpenRouter response", errorContext)
       }
       
+      if (attempt < 2) {
+        await wait(backoff(attempt))
+        return generateImageFromOpenRouter(config, attempt + 1)
+      }
       return null
     }
 
@@ -279,13 +308,13 @@ export async function generateImageFromOpenRouter(config: {
         return null
       }
 
-      console.log("✅ Image generated and uploaded to Supabase:", uploadedUrl)
+      console.log("[generate] ok", config.attemptId ?? "none", MODEL)
       return uploadedUrl
     }
 
     // If it's already a direct URL, return it
     if (isValidImageUrl(imageUrl)) {
-      console.log("✅ Received direct image URL from OpenRouter:", imageUrl)
+      console.log("[generate] ok", config.attemptId ?? "none", MODEL)
       return imageUrl
     }
 

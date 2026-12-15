@@ -73,7 +73,7 @@ function verify(rawBody, headers, secret) {
 
 Delivery rules:
 
-- One attempt, 8 s timeout, no redirects, no retries. Poll `GET /renders/{id}` if you miss one.
+- Up to 3 attempts (immediately, then after 2s and 8s), 8 s timeout each, no redirects. Poll `GET /renders/{id}` if you still miss one.
 - Runs after the response via Next.js `after()`, so it never delays or fails `POST /renders`.
 - HTTPS only; localhost, private, link-local, CGNAT and metadata addresses are rejected at registration **and** re-checked by DNS lookup at delivery.
 - Failures are logged as `{"source":"public_api","route":"webhook_delivery",…}` with the webhook id only. The URL is never logged, because automation-tool URLs often contain their own secret.

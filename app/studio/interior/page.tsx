@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { StudioLayout } from "@/components/Studio/StudioLayout"
 import { FormPanel } from "@/components/Studio/FormPanel"
 import { RequestSummary } from "@/components/Studio/RequestSummary"
@@ -64,7 +64,7 @@ import { getCreditErrorMessage } from "@/lib/usage/errorMessages"
 import { StudioCreditBadge } from "@/components/Studio/StudioCreditBadge"
 import { useAuth } from "@/components/auth/AuthContext"
 import { usePathname, useSearchParams } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+import { uploadJobSitePhoto } from "@/components/Studio/uploadJobSitePhoto"
 import { DemoEmailGate } from "@/components/demo/DemoEmailGate"
 import { DemoLimitModal } from "@/components/demo/DemoLimitModal"
 import { DemoResultBar } from "@/components/demo/DemoResultBar"
@@ -104,6 +104,9 @@ export default function InteriorStudioPage() {
   const [noPhotoMode, setNoPhotoMode] = useState(false)
   const [imageState, setImageState] = useState<ImageState | null>(null)
   const [isUploading, setIsUploading] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [photoName, setPhotoName] = useState<string | null>(null)
+  const renderLock = useRef(false)
   const [isDetailsOpen, setIsDetailsOpen] = useState(false)
   const [creditsRemaining, setCreditsRemaining] = useState<number | null>(null)
   const [demoEmail, setDemoEmail] = useState<string | null>(null)
@@ -117,7 +120,6 @@ export default function InteriorStudioPage() {
   const [shareProject, setShareProject] = useState<Project | null>(null)
   const [mockupDialogOpen, setMockupDialogOpen] = useState(false)
 
-  const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const
   const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
   // Handle client-side initialization
@@ -190,51 +192,24 @@ export default function InteriorStudioPage() {
   }
 
   const handleImageUpload = async (file: File, previewUrl: string) => {
+    if (imageState?.previewUrl?.startsWith("blob:")) {
+      URL.revokeObjectURL(imageState.previewUrl)
+    }
+    setError(null)
+    setUploadError(null)
+    setIsUploading(true)
+    setPhotoName(file.name)
+    setImageState({ file, previewUrl, uploadedUrl: null })
     try {
-      if (!ALLOWED_IMAGE_TYPES.includes(file.type as typeof ALLOWED_IMAGE_TYPES[number])) {
-        setError("Please upload JPG, PNG, or WEBP images.")
-        return
-      }
-      if (file.size > MAX_IMAGE_SIZE) {
-        setError("Image must be under 10MB.")
-        return
-      }
-
-      if (imageState?.previewUrl?.startsWith("blob:")) {
-        URL.revokeObjectURL(imageState.previewUrl)
-      }
-
-      setError(null)
-      setIsUploading(true)
-
-      const fileExt = file.name.split(".").pop() || "jpg"
-      const fileName = `${Date.now()}.${fileExt}`
-      const supabase = createClient()
-
-      const { data, error: uploadError } = await supabase.storage
-        .from("reference-images")
-        .upload(fileName, file, {
-          contentType: file.type,
-          cacheControl: "3600",
-          upsert: false
-        })
-
-      if (uploadError) throw uploadError
-
-      const { data: publicUrlData } = supabase.storage
-        .from("reference-images")
-        .getPublicUrl(fileName)
-
-      const imageUrl = publicUrlData.publicUrl
-      if (!imageUrl?.startsWith("http")) throw new Error("Invalid upload URL")
-
-      setImageState({ file, previewUrl, uploadedUrl: imageUrl })
-      handleConfigChange("image", imageUrl)
-      setError(null)
+      const uploaded = await uploadJobSitePhoto(file)
+      setPhotoName(uploaded.name || file.name)
+      setImageState({ file, previewUrl, uploadedUrl: uploaded.url })
+      handleConfigChange("image", uploaded.url)
+      trackStudioEvent("photo_uploaded", { studio: "interior", has_photo: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed. Please try again.")
-      setImageState(null)
-      handleConfigChange("image", null)
+      const message = err instanceof Error ? err.message : "The photo didn't upload. Try again."
+      setUploadError(message)
+      trackStudioEvent("upload_failed", { studio: "interior", error_class: "upload" })
     } finally {
       setIsUploading(false)
     }
@@ -247,11 +222,8 @@ export default function InteriorStudioPage() {
       return
     }
 
+    if (renderLock.current || isRendering) return
     if (demoMode) {
-      if (!demoEmail) {
-        setShowEmailGate(true)
-        return
-      }
       if (rendersRemaining <= 0) {
         setShowLimitModal(true)
         return
@@ -266,9 +238,11 @@ export default function InteriorStudioPage() {
 
     setError(null)
     setIsRendering(true)
+    renderLock.current = true
 
     try {
       const renderId = crypto.randomUUID()
+      sessionStorage.setItem("rs_attempt_interior", renderId)
       const finalPrompt = buildPrompt(config)
 
       const body: Record<string, unknown> = {
@@ -277,9 +251,9 @@ export default function InteriorStudioPage() {
         realism: config.realism ?? 50,
         renderId,
       }
-      if (demoMode && demoEmail) {
+      if (demoMode) {
         body.demo = true
-        body.demoEmail = demoEmail
+        if (demoEmail) body.demoEmail = demoEmail
       }
 
       const response = await fetch("/api/generate-replicate", {
@@ -325,10 +299,11 @@ export default function InteriorStudioPage() {
       }
     } catch (error) {
       console.error("❌ Generation error:", error)
-      setError(error instanceof Error ? error.message : "Interior generation failed")
+      setError(error instanceof Error ? error.message : "The concept didn't finish. Your photo and settings are still here. Try again.")
+    } finally {
+      renderLock.current = false
+      setIsRendering(false)
     }
-
-    setIsRendering(false)
   }
 
   const handleThumbnailClick = (renderUrl: string) => {
@@ -350,7 +325,7 @@ export default function InteriorStudioPage() {
 
   const photoSection = (
         <FormSection tips={studioV2 ? "Start here: a straight-on photo of the room in daylight works best." : undefined}
-          title={studioV2 ? "Room photo" : "Reference Image"} icon={ImageIcon}>
+          title="Your room photo" icon={ImageIcon}>
           <p className="text-xs text-muted-foreground mb-2">
             Upload JPG, PNG, or WEBP images under 10MB. Higher resolution images produce better results.
           </p>
@@ -362,7 +337,9 @@ export default function InteriorStudioPage() {
             isLoading={isUploading}
           />
           <div className="mt-3 text-xs text-muted-foreground space-y-1">
-            <p>Supported formats: JPG, PNG, WEBP</p>
+            <p>Supported formats: JPG, PNG, WEBP. Large photos are compressed. HEIC must be exported as a JPG.</p>
+            {photoName && <p className="text-foreground">{photoName}</p>}
+            {uploadError && <p className="text-sm text-destructive">{uploadError}</p>}
             <p>Max size: 10MB</p>
             <p>Higher resolution images produce better results.</p>
             <p>Avoid blurry, dark, or heavily compressed images.</p>
@@ -381,7 +358,7 @@ export default function InteriorStudioPage() {
           hasPhoto={Boolean(imageState?.previewUrl || imageState?.uploadedUrl)}
           brief={config.presetBrief ?? ""}
         />
-        {studioV2 && photoSection}
+        {photoSection}
         {error && (
           <div className="bg-destructive/10 text-destructive px-4 py-2 rounded-md text-sm">
             {error}
@@ -657,7 +634,6 @@ export default function InteriorStudioPage() {
           </div>
         </FormSection>
 
-            {!studioV2 && photoSection}
 
 
         <div className="space-y-6">
@@ -724,8 +700,11 @@ export default function InteriorStudioPage() {
                   ? "Generating..."
                   : demoMode && rendersRemaining <= 0
                     ? "Demo limit reached"
-                    : "Generate"}
+                    : "Render Design"}
             </Button>
+            {!(imageState?.uploadedUrl || (isString(config.image) && config.image.startsWith("http"))) && !isRendering && (
+              <p className="mt-2 text-xs text-muted-foreground">Add a room photo to render.</p>
+            )}
             <RenderCostLine demoMode={demoMode} demoRemaining={rendersRemaining} credits={creditsRemaining} cost={RENDER_CREDIT_COST} />
           </div>
         </div>
@@ -855,6 +834,7 @@ export default function InteriorStudioPage() {
         <>
           <DemoEmailGate
             open={showEmailGate}
+            onDismiss={() => setShowEmailGate(false)}
             onContinue={(email) => {
               setDemoEmail(email)
               setShowEmailGate(false)

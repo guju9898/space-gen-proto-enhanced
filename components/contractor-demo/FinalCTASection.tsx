@@ -49,7 +49,7 @@ export function FinalCTASection({
             Start Professional
           </Link>
           <Link
-            href="/studio/exterior?demo=true"
+            href="/studio/landscape?demo=true"
             onClick={onClickDemo}
             className="inline-flex items-center justify-center border border-white/30 hover:bg-white/10 transition-all text-white px-5 py-3 rounded-md font-medium"
           >

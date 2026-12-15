@@ -9,7 +9,12 @@ export type StudioEventName =
   | "photo_uploaded"
   | "render_started"
   | "render_completed"
+  | "render_succeeded"
   | "render_failed"
+  | "render_duration"
+  | "demo_started"
+  | "upload_failed"
+  | "credit_charged"
   | "custom_value_entered"
   | "more_options_opened"
   | "no_photo_mode_selected"
@@ -26,7 +31,7 @@ export type StudioEventName =
   | "compare_opened"
   | "render_feedback"
 
-const PARAM_KEYS = new Set(["studio", "mode", "device", "field", "has_photo", "version", "studio_version", "trade", "hint", "warning", "count", "rating"])
+const PARAM_KEYS = new Set(["studio", "mode", "device", "field", "has_photo", "version", "studio_version", "trade", "hint", "warning", "count", "rating", "error_class", "stage", "duration_ms", "surface"])
 
 export function trackStudioEvent(eventName: StudioEventName, params?: Record<string, string | number | boolean | undefined>): void {
   if (typeof window === "undefined") return

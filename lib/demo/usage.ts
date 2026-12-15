@@ -30,6 +30,25 @@ export function isValidDemoEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 }
 
+/**
+ * Demo identity. A supplied email is used when it is valid.
+ * With no email, the cookie (minted when missing) is the limit key.
+ * The synthetic address is not a real inbox and is never shown.
+ */
+export function resolveDemoActor(
+  request: Request,
+  demoEmail: unknown
+): { ok: true; email: string; cookieId: string; setCookie: boolean } | { ok: false; error: string } {
+  const supplied = typeof demoEmail === "string" ? demoEmail.trim() : ""
+  if (supplied && !isValidDemoEmail(supplied)) {
+    return { ok: false, error: "Enter a valid email, or continue without one." }
+  }
+  const existing = getCookieId(request)
+  const cookieId = existing ?? crypto.randomUUID()
+  const email = supplied ? supplied.toLowerCase() : `guest.${cookieId}@demo.renderspace.invalid`
+  return { ok: true, email, cookieId, setCookie: !existing }
+}
+
 /** Check if any of email / IP / cookie has reached DEMO_LIMIT. Returns true if allowed. */
 export async function checkDemoLimit(
   supabase: SupabaseClient,

@@ -97,6 +97,7 @@ export async function runPublicApiGeneration(input: {
     image: input.imageUrl,
     renderType: input.spaceType,
     filePath: `api/${input.spaceType}/${input.renderId}.png`,
+    attemptId: input.renderId,
   })
   if (!imageUrl?.trim()) throw new Error("Generation returned no image")
 

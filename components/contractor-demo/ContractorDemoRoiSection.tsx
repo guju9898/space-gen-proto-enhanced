@@ -11,7 +11,7 @@ export function ContractorDemoRoiSection() {
           <p>Run the math on your own numbers:</p>
         </div>
       </div>
-      <RoiCalculator ctaHref="/studio/exterior?demo=true" ctaLabel="Try the free demo" />
+      <RoiCalculator ctaHref="/studio/landscape?demo=true" ctaLabel="Try the free demo" />
       <p className="max-w-6xl mx-auto text-center text-sm text-muted-foreground mt-6 px-4">
         Most contractors who run this stop thinking about the monthly cost immediately. They start thinking about which
         estimate they&apos;re using this on first.

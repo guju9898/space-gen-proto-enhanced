@@ -14,9 +14,10 @@ import { DEMO_EMAIL_COOKIE } from "@/lib/demo/usage"
 export interface DemoEmailGateProps {
   open: boolean
   onContinue: (email: string) => void
+  onDismiss?: () => void
 }
 
-export function DemoEmailGate({ open, onContinue }: DemoEmailGateProps) {
+export function DemoEmailGate({ open, onContinue, onDismiss }: DemoEmailGateProps) {
   const [email, setEmail] = useState("")
   const [error, setError] = useState<string | null>(null)
 
@@ -39,8 +40,8 @@ export function DemoEmailGate({ open, onContinue }: DemoEmailGateProps) {
   }
 
   return (
-    <Dialog open={open}>
-      <DialogContent className="sm:max-w-md" onPointerDownOutside={(e) => e.preventDefault()}>
+    <Dialog open={open} onOpenChange={(next) => { if (!next) onDismiss?.() }}>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Start the demo</DialogTitle>
         </DialogHeader>

@@ -9,10 +9,10 @@ import { isString, isObject } from "@/lib/types/typeGuards"
 import {
   getDemoSupabase,
   getClientIp,
-  getCookieId,
-  isValidDemoEmail,
   checkDemoLimit,
   incrementDemoUsage,
+  resolveDemoActor,
+  COOKIE_NAME,
   DEMO_LIMIT,
 } from "@/lib/demo/usage"
 
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     const replicate = getReplicateClient()
     if (!replicate) {
       return NextResponse.json(
-        { error: "Image generation is not configured (missing REPLICATE_API_TOKEN)" },
+        { error: "Image generation is temporarily unavailable." },
         { status: 503 }
       )
     }
@@ -67,14 +67,12 @@ export async function POST(req: Request) {
     }
 
     // Demo mode: no auth, enforce demo_usage limit by email/IP/cookie
-    if (bodyTyped.demo === true && isString(bodyTyped.demoEmail)) {
-      const email = bodyTyped.demoEmail.trim().toLowerCase()
-      if (!isValidDemoEmail(bodyTyped.demoEmail)) {
-        return NextResponse.json(
-          { error: "Invalid email address" },
-          { status: 400 }
-        )
+    if (bodyTyped.demo === true) {
+      const actor = resolveDemoActor(req, bodyTyped.demoEmail)
+      if (!actor.ok) {
+        return NextResponse.json({ error: actor.error }, { status: 400 })
       }
+      const { email, cookieId } = actor
       const supabaseDemo = getDemoSupabase()
       if (!supabaseDemo) {
         return NextResponse.json(
@@ -83,7 +81,6 @@ export async function POST(req: Request) {
         )
       }
       const ip = getClientIp(req)
-      const cookieId = getCookieId(req)
       const { allowed } = await checkDemoLimit(supabaseDemo, email, ip, cookieId)
       if (!allowed) {
         return NextResponse.json(
@@ -149,11 +146,15 @@ export async function POST(req: Request) {
       after(() =>
         recordGuestRender(supabaseDemo, { cookieId, studioType: "interior", imageUrl: generatedImageUrl, sourceImageUrl: demoSource }).then(() => undefined)
       )
-      return NextResponse.json({
+      const response = NextResponse.json({
         imageUrl: generatedImageUrl,
         rendersRemaining,
         rendersUsed: newRendersUsed,
       })
+      if (actor.setCookie) {
+        response.cookies.set(COOKIE_NAME, cookieId, { path: "/", maxAge: 2_592_000, sameSite: "lax" })
+      }
+      return response
     }
 
     // Authenticated flow

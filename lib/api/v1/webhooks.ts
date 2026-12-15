@@ -356,6 +356,23 @@ async function deliverOne(
   }
 }
 
+const WEBHOOK_RETRY_WAITS_MS = [0, 2_000, 8_000]
+
+/** Three deliveries. Permanent address problems are not retried. HMAC signing stays on each attempt. */
+export async function deliverWithRetry(
+  send: () => Promise<DeliveryResult>,
+  sleep: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+): Promise<DeliveryResult> {
+  let last: DeliveryResult = { ok: false, status: null, reason: "request_failed" }
+  for (let i = 0; i < WEBHOOK_RETRY_WAITS_MS.length; i++) {
+    if (WEBHOOK_RETRY_WAITS_MS[i] > 0) await sleep(WEBHOOK_RETRY_WAITS_MS[i])
+    last = await send()
+    if (last.ok) return last
+    if (last.reason === "invalid_url" || last.reason === "host_not_public") return last
+  }
+  return last
+}
+
 /** Deliver to every active webhook for this user. Resolves when all attempts finish; never throws. */
 export async function deliverRenderWebhooks(userId: string, row: WebhookRenderPayloadSource): Promise<void> {
   const event = webhookEventFor(row.status)
@@ -381,7 +398,7 @@ export async function deliverRenderWebhooks(userId: string, row: WebhookRenderPa
     const body = JSON.stringify(buildWebhookPayload(row))
     await Promise.all(
       hooks.map((hook) =>
-        deliverOne(hook, body, event).catch(() => {
+        deliverWithRetry(() => deliverOne(hook, body, event)).catch(() => {
           logDelivery("error", hook.id, "could not sign or send")
         })
       )

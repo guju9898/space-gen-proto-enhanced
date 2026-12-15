@@ -54,7 +54,7 @@ export function PlanSelectionSection({ onClickBusiness, onClickProfessional }: P
         </div>
         <p className="mt-8 text-center text-sm text-muted-foreground">
           <Link
-            href="https://renderspace.ai/studio/exterior?demo=true"
+            href="https://renderspace.ai/studio/landscape?demo=true"
             className="underline-offset-4 hover:text-white hover:underline"
           >
             Not sure yet? Try the free demo — no account required.

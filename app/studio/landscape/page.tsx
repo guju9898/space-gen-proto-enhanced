@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { StudioLayout } from "@/components/Studio/StudioLayout"
 import { FormPanel } from "@/components/Studio/FormPanel"
 import { RequestSummary } from "@/components/Studio/RequestSummary"
@@ -38,7 +38,6 @@ import { getCreditErrorMessage } from "@/lib/usage/errorMessages"
 import { StudioCreditBadge } from "@/components/Studio/StudioCreditBadge"
 import { useAuth } from "@/components/auth/AuthContext"
 import { usePathname, useSearchParams } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
 import { DemoEmailGate } from "@/components/demo/DemoEmailGate"
 import { DemoLimitModal } from "@/components/demo/DemoLimitModal"
 import { DemoResultBar } from "@/components/demo/DemoResultBar"
@@ -56,6 +55,8 @@ import { CameraControlsGate, PhotoStepFooter } from "@/components/Studio/StudioV
 import { DemoRendersLeft, RenderCostLine } from "@/components/Studio/OnboardingBits"
 import { ResultActionsV2 } from "@/components/Studio/ResultActionsV2"
 import { trackStudioEvent } from "@/components/Studio/analytics"
+import { uploadJobSitePhoto } from "@/components/Studio/uploadJobSitePhoto"
+import { useRenderAttempt } from "@/components/Studio/useRenderAttempt"
 
 const gardenTypeOptions = [
   { value: "Residential", label: "Residential" },
@@ -71,6 +72,7 @@ const styleOptions = [
 ]
 
 const colorPaletteOptions = [
+  { value: "neutral", label: "Neutral" },
   { value: "Natural", label: "Natural" },
   { value: "Vibrant", label: "Vibrant" },
   { value: "Pastel", label: "Pastel" },
@@ -82,9 +84,6 @@ const lightingOptions = [
   { value: "Evening", label: "Evening" },
   { value: "Night", label: "Night" }
 ]
-
-const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const
-const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
 interface ImageState {
   file: File | null;
@@ -113,6 +112,10 @@ export default function LandscapeStudioPage() {
     uploadedUrl: null
   })
   const [isUploading, setIsUploading] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [photoName, setPhotoName] = useState<string | null>(null)
+  const [slowRender, setSlowRender] = useState(false)
+  const renderLock = useRef(false)
   const [advancedControlsOpen, setAdvancedControlsOpen] = useState(false)
   const [creditsRemaining, setCreditsRemaining] = useState<number | null>(null)
   const [demoEmail, setDemoEmail] = useState<string | null>(null)
@@ -151,7 +154,21 @@ export default function LandscapeStudioPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  const reattachNote = useRenderAttempt("rs_attempt_landscape", (url) => setCurrentRender(url))
   const galleryPreset = useGalleryPreset("landscape")
+
+  useEffect(() => {
+    if (!isRendering) {
+      setSlowRender(false)
+      return
+    }
+    const timer = setTimeout(() => setSlowRender(true), 60_000)
+    return () => clearTimeout(timer)
+  }, [isRendering])
+
+  useEffect(() => {
+    if (demoMode) trackStudioEvent("demo_started", { studio: "landscape", mode: "demo" })
+  }, [demoMode])
 
   useEffect(() => {
     if (!demoMode || typeof sessionStorage === "undefined") return
@@ -199,51 +216,30 @@ export default function LandscapeStudioPage() {
   }
 
   const handleImageUpload = async (file: File, previewUrl: string) => {
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type as typeof ALLOWED_IMAGE_TYPES[number])) {
-      setError("Please upload JPG, PNG, or WEBP images.")
-      return
-    }
-    if (file.size > MAX_IMAGE_SIZE) {
-      setError("Image must be under 10MB.")
-      return
-    }
     setError(null)
+    setUploadError(null)
     setIsUploading(true)
+    setPhotoName(file.name)
+    setImageState({ file, previewUrl, uploadedUrl: null })
     try {
-      const fileExt = file.name.split(".").pop() || "jpg"
-      const fileName = `${Date.now()}.${fileExt}`
-      const supabase = createClient()
-      const { error: uploadError } = await supabase.storage
-        .from("reference-images")
-        .upload(fileName, file, {
-          contentType: file.type,
-          cacheControl: "3600",
-          upsert: false
-        })
-      if (uploadError) throw uploadError
-      const { data: publicUrlData } = supabase.storage
-        .from("reference-images")
-        .getPublicUrl(fileName)
-      const imageUrl = publicUrlData.publicUrl
-      if (!imageUrl?.startsWith("http")) throw new Error("Invalid upload URL")
+      const uploaded = await uploadJobSitePhoto(file)
       setNoPhotoMode(false)
-      setImageState({ file, previewUrl, uploadedUrl: imageUrl })
-      handleConfigChange("image", imageUrl)
+      setPhotoName(uploaded.name || file.name)
+      setImageState({ file, previewUrl, uploadedUrl: uploaded.url })
+      handleConfigChange("image", uploaded.url)
+      trackStudioEvent("photo_uploaded", { studio: "landscape", has_photo: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed. Please try again.")
-      setImageState({ file: null, previewUrl: null, uploadedUrl: null })
-      handleConfigChange("image", null)
+      const message = err instanceof Error ? err.message : "The photo didn't upload. Try again."
+      setUploadError(message)
+      trackStudioEvent("upload_failed", { studio: "landscape", error_class: "upload" })
     } finally {
       setIsUploading(false)
     }
   }
 
   const handleRender = async () => {
+    if (renderLock.current || isRendering) return
     if (demoMode) {
-      if (!demoEmail) {
-        setShowEmailGate(true)
-        return
-      }
       if (rendersRemaining <= 0) {
         setShowLimitModal(true)
         return
@@ -256,11 +252,14 @@ export default function LandscapeStudioPage() {
       }
     }
 
-    console.log('[GENERATOR] Using OpenRouter Nano Banana for landscape')
     setError(null)
     setIsRendering(true)
+    renderLock.current = true
+    const started = Date.now()
     try {
       const renderId = crypto.randomUUID()
+      sessionStorage.setItem("rs_attempt_landscape", renderId)
+      trackStudioEvent("render_started", { studio: "landscape", has_photo: Boolean(imageState.uploadedUrl), mode: demoMode ? "demo" : "account" })
       const renderConfig: Record<string, any> = {
         ...(landscapeConfig ?? {}),
         renderType: "landscape"
@@ -276,9 +275,9 @@ export default function LandscapeStudioPage() {
         renderType: "landscape",
         renderId,
       }
-      if (demoMode && demoEmail) {
+      if (demoMode) {
         body.demo = true
-        body.demoEmail = demoEmail
+        if (demoEmail) body.demoEmail = demoEmail
       }
 
       const response = await fetch('/api/generate-openrouter', {
@@ -320,13 +319,19 @@ export default function LandscapeStudioPage() {
         setCurrentRender(imageUrl)
         setLatestRenders(prev => [imageUrl, ...prev].slice(0, 4))
         trackPresetRenderCompleted()
+        trackStudioEvent("render_completed", { studio: "landscape", mode: demoMode ? "demo" : "account" })
+        trackStudioEvent("render_succeeded", { studio: "landscape", mode: demoMode ? "demo" : "account" })
+        trackStudioEvent("render_duration", { studio: "landscape", duration_ms: Date.now() - started })
+        if (!demoMode) trackStudioEvent("credit_charged", { studio: "landscape" })
       } else {
         console.error('Failed to generate image: No URL returned from API')
       }
     } catch (error) {
       console.error('Error rendering design:', error)
-      setError(error instanceof Error ? error.message : 'Failed to render design')
+      setError(error instanceof Error ? error.message : "The concept didn't finish. Your photo and settings are still here. Try again.")
+      trackStudioEvent("render_failed", { studio: "landscape", error_class: "generate", mode: demoMode ? "demo" : "account" })
     } finally {
+      renderLock.current = false
       setIsRendering(false)
     }
   }
@@ -350,13 +355,17 @@ export default function LandscapeStudioPage() {
 
   const photoSection = (
             <FormSection
-              title={studioV2 ? "Site photo" : "Reference Image (Optional)"}
-              tips={studioV2 ? "Start here: a photo from where the homeowner will stand, in even daylight." : "Upload a real photo of the site to ground scale, planting layout, and materials."}
+              title="Your job-site photo"
+              tips="This is the photo the concept is built from. A driveway or backyard shot in daylight works best."
             >
           <div className="space-y-4">
             <p className="text-xs text-muted-foreground mb-2">
-              Upload JPG, PNG, or WEBP under 10MB. Higher resolution produces better results.
+              JPG, PNG, or WEBP under 10MB. Large photos are compressed automatically. HEIC from an iPhone needs to be exported as a JPG first.
             </p>
+            {photoName && <p className="text-xs text-foreground">{photoName}</p>}
+            {uploadError && (
+              <p className="text-sm text-destructive">{uploadError}</p>
+            )}
             <PhotoDropArea onFile={handleImageUpload} isUploading={isUploading}>
               <input
                 type="file"
@@ -406,6 +415,20 @@ export default function LandscapeStudioPage() {
             </div>
           </div>
                         <PhotoStepFooter photoUrl={imageState?.previewUrl ?? imageState?.uploadedUrl ?? null} hasPhoto={hasSitePhoto} noPhotoMode={noPhotoMode} onNoPhotoModeChange={setNoPhotoMode} />
+            <div className="space-y-2">
+              <label className="text-sm font-medium" htmlFor="landscape-notes">Anything specific?</label>
+              <textarea
+                id="landscape-notes"
+                value={landscapeConfig?.notes ?? ""}
+                placeholder="e.g. linear pool, keep the oak tree"
+                maxLength={500}
+                onChange={(event) => handleConfigChange("notes", event.target.value)}
+                className="w-full min-h-20 rounded-md border border-border bg-background px-3 py-2 text-sm"
+              />
+            </div>
+            {!hasSitePhoto && (
+              <p className="text-xs text-muted-foreground">No photo attached. The concept will not be based on this property.</p>
+            )}
             </FormSection>
   )
 
@@ -419,7 +442,7 @@ export default function LandscapeStudioPage() {
               hasPhoto={Boolean(imageState.previewUrl || imageState.uploadedUrl)}
               brief={landscape.presetBrief ?? ""}
             />
-        {studioV2 && photoSection}
+        {photoSection}
             {/* Essential Controls - Always Visible */}
             <FormSection
               title="Project Basics"
@@ -446,6 +469,15 @@ export default function LandscapeStudioPage() {
                     options={["modern", "zen", "tropical", "mediterranean", "cottage", "formal"]}
                     placeholder="Select or type theme style"
                     onChange={(value) => handleConfigChange("themeStyle", value)}
+                  />
+                </div>
+                <div>
+                  <VariableSelect
+                    label="Color palette"
+                    value={landscapeConfig?.colorPalette ?? landscapeDefaults.colorPalette}
+                    options={colorPaletteOptions.map((option) => option.value)}
+                    placeholder="Select a color palette"
+                    onChange={(value) => handleConfigChange("colorPalette", value)}
                   />
                 </div>
               </div>
@@ -620,42 +652,6 @@ export default function LandscapeStudioPage() {
                     </div>
                   </FormSection>
 
-                  {!studioV2 && (
-                  <FormSection
-                    title="Furniture & Structures"
-                    tips="Additional control over outdoor seating and structures when you need more specificity."
-                  >
-                    <div className="space-y-6">
-                      <div>
-                        <VariableSelect
-                          label="Outdoor Furniture"
-                          value={landscapeConfig?.outdoorFurniture ?? ""}
-                          options={["bench", "outdoor sofa", "dining set", "hammock", "none"]}
-                          placeholder="Select or type outdoor furniture"
-                          onChange={(value) => handleConfigChange("outdoorFurniture", value)}
-                        />
-                      </div>
-                      <div>
-                        <VariableSelect
-                          label="Seating Feature"
-                          value={landscapeConfig?.seatingFeature ?? ""}
-                          options={["bench", "outdoor-sofa", "dining-set", "hammock", "swing", "none"]}
-                          placeholder="Select or type seating feature"
-                          onChange={(value) => handleConfigChange("seatingFeature", value)}
-                        />
-                      </div>
-                      <div>
-                        <VariableSelect
-                          label="Structures"
-                          value={landscapeConfig?.structures ?? ""}
-                          options={["pergola", "gazebo", "arbor", "trellis", "none"]}
-                          placeholder="Select or type structures"
-                          onChange={(value) => handleConfigChange("structures", value)}
-                        />
-                      </div>
-                    </div>
-                  </FormSection>
-                  )}
 
                   <FormSection
                     title="Activity & Interaction"
@@ -743,19 +739,10 @@ export default function LandscapeStudioPage() {
                       <div>
                         <VariableSelect
                           label="Geometry"
-                          value={landscapeConfig?.geometry ?? ""}
+                          value={landscapeConfig?.geometry ?? landscapeConfig?.gardenGeometry ?? ""}
                           options={["rectangular", "square", "circular", "l-shaped", "u-shaped"]}
                           placeholder="Select geometry"
-                          onChange={(value) => handleConfigChange("geometry", value)}
-                        />
-                      </div>
-                      <div>
-                        <VariableSelect
-                          label="Garden Geometry"
-                          value={landscapeConfig?.gardenGeometry ?? ""}
-                          options={["rectangular", "square", "circular", "l-shaped", "u-shaped"]}
-                          placeholder="Select garden geometry"
-                          onChange={(value) => handleConfigChange("gardenGeometry", value)}
+                          onChange={(value) => updateConfig({ geometry: value, gardenGeometry: value })}
                         />
                       </div>
                       <div>
@@ -933,9 +920,6 @@ export default function LandscapeStudioPage() {
               )}
             </div>
 
-            {!studioV2 && photoSection}
-
-
             <div className="space-y-6">
           <div>
             <label className="text-sm text-muted-foreground mb-1 block">
@@ -947,13 +931,16 @@ export default function LandscapeStudioPage() {
             />
           </div>
           
-          {error && (
+          {(error || reattachNote) && (
             <div className="bg-destructive/10 text-destructive px-4 py-2 rounded-md text-sm">
-              <p>{error}</p>
-              {(error.includes("credit") || error.includes("plan") || error.includes("Intro Plan")) && (
+              <p>{error || reattachNote}</p>
+              {error && (error.includes("credit") || error.includes("plan") || error.includes("Intro Plan")) && (
                 <a href="/pricing" className="mt-1 inline-block font-medium underline">Upgrade your plan</a>
               )}
             </div>
+          )}
+          {slowRender && isRendering && (
+            <p className="text-xs text-muted-foreground">Taking longer than usual. Stay on this page — this attempt is still running.</p>
           )}
           
           {demoMode ? (
@@ -1134,6 +1121,7 @@ export default function LandscapeStudioPage() {
         <>
           <DemoEmailGate
             open={showEmailGate}
+            onDismiss={() => setShowEmailGate(false)}
             onContinue={(email) => {
               setDemoEmail(email)
               setShowEmailGate(false)

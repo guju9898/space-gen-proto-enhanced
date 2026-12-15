@@ -9,14 +9,24 @@ import { isString, isObject } from "@/lib/types/typeGuards"
 import {
   getDemoSupabase,
   getClientIp,
-  getCookieId,
-  isValidDemoEmail,
   checkDemoLimit,
   incrementDemoUsage,
+  resolveDemoActor,
+  COOKIE_NAME,
   DEMO_LIMIT,
 } from "@/lib/demo/usage"
+import { claimAttempt, finishAttempt, isAttemptId } from "@/lib/studio/attempts"
+import { publicGenerateMessage } from "@/lib/studio/photoUpload"
 
 export const runtime = "nodejs"
+export const maxDuration = 120
+
+function withDemoCookie(response: NextResponse, actor: { cookieId: string; setCookie: boolean }) {
+  if (actor.setCookie) {
+    response.cookies.set(COOKIE_NAME, actor.cookieId, { path: "/", maxAge: 2_592_000, sameSite: "lax" })
+  }
+  return response
+}
 
 export async function POST(request: Request) {
   try {
@@ -37,24 +47,21 @@ export async function POST(request: Request) {
       demoEmail?: unknown
     }
 
-    // Demo mode: no auth, enforce demo_usage limit
-    if (bodyTyped.demo === true && isString(bodyTyped.demoEmail)) {
-      const email = bodyTyped.demoEmail.trim().toLowerCase()
-      if (!isValidDemoEmail(bodyTyped.demoEmail)) {
-        return NextResponse.json(
-          { error: "Invalid email address" },
-          { status: 400 }
-        )
+    // Demo mode: no account. Limit is enforced by email when one is sent, otherwise by cookie.
+    if (bodyTyped.demo === true) {
+      const actor = resolveDemoActor(request, bodyTyped.demoEmail)
+      if (!actor.ok) {
+        return NextResponse.json({ error: actor.error }, { status: 400 })
       }
+      const { email, cookieId } = actor
       const supabaseDemo = getDemoSupabase()
       if (!supabaseDemo) {
-        return NextResponse.json(
+        return withDemoCookie(NextResponse.json(
           { error: "Demo mode is not configured" },
           { status: 503 }
-        )
+        ), actor)
       }
       const ip = getClientIp(request)
-      const cookieId = getCookieId(request)
       const { allowed } = await checkDemoLimit(supabaseDemo, email, ip, cookieId)
       if (!allowed) {
         return NextResponse.json(
@@ -74,17 +81,37 @@ export async function POST(request: Request) {
           { status: 400 }
         )
       }
+      const attemptId = isString(bodyTyped.renderId) && isAttemptId(bodyTyped.renderId)
+        ? bodyTyped.renderId
+        : crypto.randomUUID()
+      const claim = await claimAttempt(attemptId, `demo-${bodyTyped.renderType}`)
+      if (claim.action === "busy") {
+        return withDemoCookie(NextResponse.json(
+          { error: "This render is already running.", attemptId },
+          { status: 409 }
+        ), actor)
+      }
+      if (claim.action === "return") {
+        return withDemoCookie(NextResponse.json({
+          imageUrl: claim.imageUrl,
+          timestamp: new Date().toISOString(),
+          attemptId,
+        }), actor)
+      }
       const imageUrl = await generateImageFromOpenRouter({
         prompt: bodyTyped.prompt,
         image: isString(bodyTyped.image) ? bodyTyped.image : null,
         renderType: bodyTyped.renderType,
+        attemptId,
       })
       if (!imageUrl?.trim()) {
-        return NextResponse.json(
-          { error: "Failed to generate image" },
+        await finishAttempt(attemptId, { status: "failed", errorClass: "generate" })
+        return withDemoCookie(NextResponse.json(
+          { error: publicGenerateMessage("generate", attemptId), attemptId },
           { status: 500 }
-        )
+        ), actor)
       }
+      await finishAttempt(attemptId, { status: "completed", imageUrl })
       const newRendersUsed = await incrementDemoUsage(supabaseDemo, email, ip, cookieId)
       const rendersRemaining = Math.max(0, DEMO_LIMIT - newRendersUsed)
       // Keep the render so it can move into the account at signup (R12).
@@ -93,12 +120,13 @@ export async function POST(request: Request) {
       after(() =>
         recordGuestRender(supabaseDemo, { cookieId, studioType: demoStudioType, imageUrl, sourceImageUrl: demoSource }).then(() => undefined)
       )
-      return NextResponse.json({
+      return withDemoCookie(NextResponse.json({
         imageUrl,
         timestamp: new Date().toISOString(),
         rendersRemaining,
         rendersUsed: newRendersUsed,
-      })
+        attemptId,
+      }), actor)
     }
 
     // Authenticated flow
@@ -151,18 +179,33 @@ export async function POST(request: Request) {
       )
     }
 
+    const claim = await claimAttempt(renderId, renderType)
+    if (claim.action === "busy") {
+      return NextResponse.json({ error: "This render is already running.", attemptId: renderId }, { status: 409 })
+    }
+    if (claim.action === "return") {
+      return NextResponse.json({
+        imageUrl: claim.imageUrl,
+        timestamp: new Date().toISOString(),
+        usage: { nearLimit: creditCheck.nearLimit, creditsRemaining: creditCheck.creditsRemaining },
+      })
+    }
+
     const imageUrl = await generateImageFromOpenRouter({
       prompt,
       image: isString(image) ? image : null,
       renderType,
+      attemptId: renderId,
     })
 
     if (!imageUrl) {
+      await finishAttempt(renderId, { status: "failed", errorClass: "generate" })
       return NextResponse.json(
-        { error: "Failed to generate image" },
+        { error: publicGenerateMessage("generate", renderId), attemptId: renderId },
         { status: 500 }
       )
     }
+    await finishAttempt(renderId, { status: "completed", imageUrl })
 
     // Validate imageUrl is non-empty before consuming credits
     if (!imageUrl || imageUrl.trim() === "") {

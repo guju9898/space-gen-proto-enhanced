@@ -220,6 +220,21 @@ type JobRow = {
   details?: DetailPick[] | null
 }
 
+async function sourcePhotoReachable(url: string): Promise<boolean> {
+  try {
+    const head = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8_000) })
+    if (head.ok) {
+      const length = Number(head.headers.get("content-length") || "1")
+      return length > 0
+    }
+    if (head.status !== 405 && head.status !== 403) return false
+    const get = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(8_000) })
+    return get.ok
+  } catch {
+    return false
+  }
+}
+
 async function runOne(supabase: SupabaseClient, job: JobRow): Promise<"done" | "failed" | "skipped"> {
   // Claim it (another run may have taken it).
   const { data: claimed } = await supabase
@@ -245,10 +260,14 @@ async function runOne(supabase: SupabaseClient, job: JobRow): Promise<"done" | "
       return "failed"
     }
     image = src.public_url as string
-    await supabase
-      .from("content_sources")
-      .update({ times_used: Number(src.times_used ?? 0) + 1, last_used_at: new Date().toISOString() })
-      .eq("id", job.source_id)
+    const reachable = await sourcePhotoReachable(image)
+    if (!reachable) {
+      await supabase
+        .from("content_render_jobs")
+        .update({ status: "failed", error: "source photo unavailable", finished_at: new Date().toISOString() })
+        .eq("id", job.id)
+      return "failed"
+    }
   }
 
   const filePath = `content/${job.batch_date}/${job.slug ?? job.id}-${job.id.slice(0, 6)}.png`
@@ -257,6 +276,7 @@ async function runOne(supabase: SupabaseClient, job: JobRow): Promise<"done" | "
     image,
     renderType: job.render_type === "landscape" ? "landscape" : "exterior",
     filePath,
+    attemptId: job.id,
   })
 
   if (!url) {
@@ -277,6 +297,18 @@ async function runOne(supabase: SupabaseClient, job: JobRow): Promise<"done" | "
       finished_at: new Date().toISOString(),
     })
     .eq("id", job.id)
+
+  if (job.source_id) {
+    const { data: src } = await supabase
+      .from("content_sources")
+      .select("times_used")
+      .eq("id", job.source_id)
+      .maybeSingle()
+    await supabase
+      .from("content_sources")
+      .update({ times_used: Number(src?.times_used ?? 0) + 1, last_used_at: new Date().toISOString() })
+      .eq("id", job.source_id)
+  }
 
   await describeOne(supabase, {
     id: job.id,

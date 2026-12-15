@@ -235,7 +235,7 @@ export default function DevelopersPage() {
               <code>{verifyExample}</code>
             </pre>
             <p className="text-sm text-muted-foreground">
-              One attempt per event with an 8-second timeout and no retries. If you miss one, fetch{" "}
+              Up to 3 attempts per event (immediately, then after 2 seconds and 8 seconds), with an 8-second timeout each. If you still miss one, fetch{" "}
               <code className="text-xs">GET /renders/{"{id}"}</code>. HTTPS only, up to 5 per account.
             </p>
           </div>

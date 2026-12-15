@@ -12,7 +12,7 @@ export const HOME_EXPERIMENT_HEADER = "x-rs-home-exp"
 export const HOME_EXPERIMENT_MAX_AGE_SEC = 90 * 24 * 60 * 60
 
 /** Existing guest Studio. Middleware sets renderspace_demo_mode when demo=true. */
-export const GUEST_STUDIO_HREF = "/studio/exterior?demo=true"
+export const GUEST_STUDIO_HREF = "/studio/landscape?demo=true"
 
 /** Paid Intro Plan. Price copy must come from lib/seo/facts.ts, not a new literal. */
 export const PAID_PLAN_HREF = "/onboarding?plan=starter"

@@ -18,7 +18,7 @@ export function DemoCTASection({ onClickDemo }: DemoCTASectionProps) {
         </div>
         <div className="flex flex-col items-center">
           <Link
-            href="https://renderspace.ai/studio/exterior?demo=true"
+            href="https://renderspace.ai/studio/landscape?demo=true"
             onClick={onClickDemo}
             className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-violet-700 hover:opacity-90 transition-all text-white px-6 py-3 rounded-md font-medium w-full sm:w-auto"
           >
