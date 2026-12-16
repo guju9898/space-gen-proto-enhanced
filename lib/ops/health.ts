@@ -119,7 +119,7 @@ export async function runOpsHealth(db: SupabaseClient, openRouterKey: string | u
     }
   }
 
-  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString()
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
   const { data: recent } = await db
     .from("studio_render_attempts")
     .select("status")
@@ -138,7 +138,7 @@ export async function runOpsHealth(db: SupabaseClient, openRouterKey: string | u
       "render-failures",
       "high",
       "Renderspace render failures",
-      `${failed} of ${rows.length} studio attempts failed in the last hour. Consecutive recent failures: ${consecutive}.`
+      `${failed} of ${rows.length} studio attempts failed in the last 24 hours. Consecutive recent failures: ${consecutive}.`
     )
     if (sent) alerts.push("render-failures")
   }
