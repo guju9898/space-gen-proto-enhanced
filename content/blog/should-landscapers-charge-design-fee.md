@@ -16,6 +16,7 @@ relatedSlugs:
   - how-to-win-more-landscaping-bids
   - are-3d-renderings-worth-it
   - outsourced-visualization-for-landscape-contractors
+  - how-to-raise-landscaping-prices
 ---
 
 Many design-build landscapers do charge a design fee, and a common approach is to credit it toward the project if the client hires you to build it. The fee filters out shoppers and pays for real design time, but it only works if the homeowner already believes your design is worth paying for, which is where a quick concept on the first visit can help.
@@ -77,7 +78,7 @@ I'd start with the materials they mentioned, then use custom prompts to explore 
 
 Once we've agreed on a direction, I'd explain what the fee actually buys: a measured layout, material selections, quantities and revisions needed to prepare the project for construction. I'd also explain whether that fee gets credited toward installation. The homeowner sees the idea for free, but the detailed work behind building it has value.
 
-For more on pricing your work without discounting it, see [how to win more landscaping bids without cutting price](/blog/how-to-win-more-landscaping-bids) and [are 3D renderings worth it for contractors?](/blog/are-3d-renderings-worth-it)
+For more on pricing your work without discounting it, see [how to win more landscaping bids without cutting price](/blog/how-to-win-more-landscaping-bids), [how to increase prices for landscaping services](/blog/how-to-raise-landscaping-prices) and [are 3D renderings worth it for contractors?](/blog/are-3d-renderings-worth-it)
 
 ## Frequently asked questions
 

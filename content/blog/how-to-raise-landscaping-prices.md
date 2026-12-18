@@ -1,12 +1,12 @@
 ---
 slug: how-to-raise-landscaping-prices
 title: "How to Raise Landscaping Prices Without Losing Clients"
-seoTitle: "How to Raise Landscaping Prices Without Losing Clients | Renderspace"
+seoTitle: "How to Increase Landscaping Prices Without Losing Clients"
 description: "How to increase prices on landscaping services: give notice, tie the price to a reason, and show the upgraded scope on their yard. See the method."
 excerpt: "How to raise prices on landscaping services: give real notice, tie the price to a reason, offer options, and show the upgraded scope on the client's own property before the number."
 category: Workflow
 datePublished: 2026-11-30
-dateModified: 2026-11-30
+dateModified: 2026-12-16
 author: KeSean Fallon
 featuredImage: /gallery/brick-house-entry-lanterns-night-concept.jpg
 featuredImageAlt: "Night concept of a brick house with a flagstone terrace, clay urns and warm wall lanterns"
@@ -30,9 +30,9 @@ Most landscapers raise prices late because they are afraid the client will walk.
 
 The other reason is quieter. Many contractors cannot explain what the client gets at the new price that they were not getting before. When the only answer is "my costs went up," the conversation turns into a negotiation.
 
-## How do you tell clients about a price increase?
+## How do you let clients know you are raising prices?
 
-For recurring maintenance clients, the basics are simple and they work:
+Tell them in writing before the new price starts, in plain words, with the reason. For recurring maintenance clients, the basics are simple and they work:
 
 - **Give real notice.** Tell clients before the change takes effect, ideally ahead of the new season or contract renewal, not on the next invoice.
 - **Say it plainly.** One short letter or email: the new price, when it starts, and the reason in a sentence or two. No long apology.
@@ -85,6 +85,10 @@ I'd say something like, "This first option accomplishes what you originally aske
 Let them compare the images. If they prefer particular elements from each, Renderspace's flexible prompts allow you to explore those details before finalizing the scope and pricing.
 
 ## Frequently asked questions
+
+### How do you increase prices for landscaping services?
+
+Check what each account really costs you, give clients written notice before the new price starts (ideally ahead of the season or renewal), and tie the increase to a clear reason. For install and design-build work, offer options and show the upgraded design on the client's own property before the number.
 
 ### How often should landscapers raise their prices?
 
