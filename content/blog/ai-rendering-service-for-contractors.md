@@ -42,7 +42,7 @@ Ask any service what it works from. If the answer is "send us dimensions and ins
 
 Renderspace renders from a job-site photo: pool, patio, outdoor kitchen, landscape, exterior and interior concepts on the client's real property.
 
-![Commercial courtyard concept with light gray pavers, sand-colored shade sails, corten steel planters, timber benches and live oaks](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-29/commercial-courtyard-corten-planter-benches-houston-concept-06-a35765.png)
+![Commercial courtyard concept with light gray pavers, sand-colored shade sails, corten planters, timber benches and live oaks](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-29/commercial-courtyard-corten-planter-benches-houston-concept-06-a35765.png)
 
 [See this courtyard concept in the gallery](https://www.renderspace.ai/gallery/commercial-courtyard-corten-planter-benches-houston-concept-06-a35765)
 

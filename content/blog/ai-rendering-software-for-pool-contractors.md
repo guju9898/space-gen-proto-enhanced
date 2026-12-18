@@ -17,6 +17,7 @@ relatedSlugs:
   - show-landscape-clients-design-before-construction
   - ai-landscape-design-software-for-contractors
   - pool-studio-alternative
+  - pool-rendering-service
 ---
 
 The best AI rendering software for pool contractors turns a photo of the client's actual backyard into a photorealistic pool rendering while you are still on the visit. Look for three things: it starts from a site photo, it returns a result in seconds rather than days, and it lets you change one thing at a time without starting over.
@@ -125,4 +126,4 @@ You do not have to bet much to find out. The Intro Plan is $19.99 a week for 40 
 
 [Try 40 credits for $19.99](/onboarding?plan=starter)
 
-If you would rather have a batch of concepts made for you, [Human Polish](/human-polish) render packs are there for teams that want it done for them.
+If you would rather have a batch of concepts made for you, see how a [pool rendering service](/blog/pool-rendering-service) fits the sale, or let [Human Polish](/human-polish) render packs do it for your team.

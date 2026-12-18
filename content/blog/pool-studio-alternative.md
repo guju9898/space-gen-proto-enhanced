@@ -17,6 +17,7 @@ relatedSlugs:
   - ai-rendering-vs-traditional-rendering-services
   - show-landscape-clients-design-before-construction
   - ai-rendering-software-for-pool-contractors
+  - pool-rendering-service
 ---
 
 If you are looking for a Pool Studio alternative, the right choice depends on the job: Pool Studio and Vip3D build full 3D pool designs with dimensioned construction plans, while an AI rendering tool like Renderspace turns a phone photo of the client's yard into a photorealistic pool rendering in about 30 seconds. Many pool builders will want a fast concept to win the sale and a CAD tool for the build.
@@ -92,6 +93,10 @@ If the homeowner prefers darker slate or wants the spa closer to the house, anot
 
 Yes. Take a phone photo of the backyard, describe the pool shape, coping and decking, and Renderspace returns a photorealistic pool design rendering of that yard in about 30 seconds. It is a concept for the sale, not a construction plan.
 
+### How accurate is an AI pool rendering?
+
+It is a concept, not a measured design. It shows the homeowner a photorealistic idea of the pool in a photo of their own backyard, which is what they need to pick a direction. Pool size, setbacks, depths and equipment still come from your pool design software and a site measurement.
+
 ### Is there a free alternative to Pool Studio?
 
 Pool Studio itself offers a 30-day free trial. Renderspace is not free, but the Intro Plan is $19.99 a week for 40 credits (renews weekly until you cancel), so you can try it on real jobs.
@@ -118,4 +123,4 @@ Try it on your next pool lead. The Intro Plan is $19.99 a week for 40 credits (r
 
 [Try 40 credits for $19.99](/onboarding?plan=starter)
 
-Want concepts made for you? [Human Polish](/human-polish) render packs handle it for your team.
+Want concepts made for you? See how a [pool rendering service](/blog/pool-rendering-service) fits the sale, or let [Human Polish](/human-polish) render packs handle it for your team.
