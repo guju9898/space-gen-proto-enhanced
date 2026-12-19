@@ -17,6 +17,7 @@ relatedSlugs:
   - how-to-win-more-landscaping-bids
   - show-landscape-clients-design-before-construction
   - what-to-include-in-landscaping-proposal
+  - how-to-raise-landscaping-prices
 ---
 
 The best way to upsell landscaping services is to offer the add-on that solves a problem the client already has, explain why it matters, and show it on their own property before you price it. Clients cut add-ons they cannot picture; they keep the ones they have already seen finished.

@@ -2,7 +2,7 @@
 slug: pool-rendering-service
 title: "Pool Rendering Service: What Pool Builders Should Hand Off"
 seoTitle: "Pool Rendering Service: What Pool Builders Should Hand Off | Renderspace"
-description: "How pool builders should choose a pool rendering service: render the client's own backyard, early in the sale. See pack prices and turnaround."
+description: "Pool rendering for builders: what a swimming pool rendering should show, when it belongs in the sale, and what a pool rendering service costs."
 excerpt: "What kinds of pool rendering services exist, why rendering the client's own backyard matters, when the concept should show up in the sale, and how to use a done-for-you pack."
 category: Use case
 datePublished: 2026-11-30
@@ -18,7 +18,7 @@ relatedSlugs:
   - how-long-does-landscape-rendering-take
 ---
 
-A pool rendering service creates photorealistic images of a proposed pool so a homeowner can see it before the dig. For pool builders, the most useful kind renders the pool into a photo of the client's own backyard and comes back while the bid is still open.
+A pool rendering is a photorealistic image of a proposed swimming pool, shown before the dig; a pool rendering service makes those images so a homeowner can see the pool first. For pool builders, the most useful kind renders the pool into a photo of the client's own backyard and comes back while the bid is still open.
 
 Most pool rendering services were built for a different buyer. Here is how to choose one that fits a builder's sales cycle.
 
@@ -97,6 +97,10 @@ It depends on the model. Renderspace AI Render Packs start at $399 for 25 concep
 ### How fast can I get a pool rendering?
 
 In Studio, a render takes about 30 seconds from a photo. A 25-concept pack has a 24-48 hour turnaround, starting with a first batch of 5.
+
+### Can I render a pool on my client's property from a photo?
+
+Yes. Take a phone photo of the backyard, describe the pool shape, coping and decking, and Renderspace renders the pool into that same yard in about 30 seconds. Settings carry over, so you can change the finish or coping and keep the rest. It is a concept for the sale, not a construction plan.
 
 ### Can I use pool renderings in ads and on my website?
 

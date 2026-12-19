@@ -1,15 +1,15 @@
 ---
 slug: terrace-rendering-from-a-photo
 title: "Terrace Rendering From a Photo: Show the Slope Finished"
-seoTitle: "Terrace Rendering From a Photo: Show the Slope Finished | Renderspace"
+seoTitle: "Terrace Rendering From a Photo: Show the Slope Finished"
 description: "Terrace rendering from a photo: show homeowners a finished terrace on their own sloped or flat yard in about 30 seconds, before the quote. See how."
 excerpt: "How to turn a photo of a sloped or flat backyard into a terrace rendering, so the homeowner sees the paving, steps and planting on their own property before the price."
 category: Use case
 datePublished: 2026-11-30
-dateModified: 2026-11-30
+dateModified: 2026-12-16
 author: KeSean Fallon
 featuredImage: /gallery/mediterranean-wisteria-courtyard-concept.jpg
-featuredImageAlt: "Mediterranean terrace concept with stone paving, wide steps, a wisteria-covered pergola over a dining table, potted lemon trees and cypress"
+featuredImageAlt: "Mediterranean terrace concept with stone paving, wide steps, a wisteria pergola over a dining table and potted lemon trees"
 primaryIntent: "Create a terrace rendering from a photo of the client yard to sell a terrace project"
 ctaType: self-serve
 relatedSlugs:
@@ -94,6 +94,10 @@ I'd compare the concepts with them before developing the actual design. Grades, 
 The presentation mistake I'd avoid is introducing a large retaining-wall estimate before the homeowner understands what that wall makes possible. They see an expensive structural requirement instead of a usable outdoor space. I'd start by showing how the terrace could transform their actual backyard, then explain the construction involved. And I'd be careful not to promise that every detail in the rendering is buildable. Use the concept to establish the vision, then let proper site measurements and engineering determine how to achieve it.
 
 ## Frequently asked questions
+
+### What is a terrace rendering?
+
+A terrace rendering is a photorealistic image of a proposed terrace, with its paving, steps, walls and planting, shown on the property before it is built. Renderspace makes one from a phone photo of the client's yard in about 30 seconds. It is for presentation and choosing a direction, not a construction drawing.
 
 ### Can I create a terrace design from a photo of the backyard?
 
