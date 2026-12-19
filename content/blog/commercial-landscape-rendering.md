@@ -72,7 +72,7 @@ For the base concept, I'd specify granite paving, corten steel planters, integra
 
 I'd present both as labeled concepts, with separate cost estimates and maintenance considerations. The property manager could forward those images alongside the proposal, giving the board two understandable options rather than asking them to interpret a technical scope without visual context.
 
-![A commercial courtyard with granite setts, a white steel pergola, corten steel planters with timber benches and crape myrtles.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-27/commercial-courtyard-corten-planter-benches-atlanta-concept-15-cebe27.png)
+![Commercial courtyard concept with granite setts, a white steel pergola, corten planters with timber benches and crape myrtles](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-27/commercial-courtyard-corten-planter-benches-atlanta-concept-15-cebe27.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/commercial-courtyard-corten-planter-benches-atlanta-concept-15-cebe27)
 

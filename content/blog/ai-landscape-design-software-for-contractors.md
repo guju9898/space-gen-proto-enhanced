@@ -6,7 +6,7 @@ description: "AI landscape design software for contractors: a concept from a job
 excerpt: AI landscape tools are fast at concepts from real photos. They are not site plans, engineered drawings, or permit packages. Here is how to evaluate the category without wasting an afternoon.
 category: Visualization
 datePublished: 2026-08-11
-dateModified: 2026-10-26
+dateModified: 2026-12-07
 author: Renderspace
 featuredImage: /landing/renders/studio-ui.png
 featuredImageAlt: "Renderspace studio screen with exterior settings and a finished concept of a limestone house with a courtyard pool"
@@ -71,6 +71,10 @@ Ignore the word "AI" in the marketing. Ask:
 If a product passes all three with honest answers, it is probably worth a real-job test. If it cannot answer clearly, that usually is the answer.
 
 ## Frequently asked questions
+
+### What software helps contractors create visual proposals for homeowners?
+
+Most contractors pair their estimating or proposal tool with a visualization tool. For the picture, a photo-based AI rendering tool like Renderspace turns a phone photo of the client's property into a photorealistic concept in about 30 seconds. 3D design software fits later, once the layout is settled and plans are needed.
 
 ### What should contractors look for in AI landscape design software?
 
