@@ -1,9 +1,9 @@
+import { openRouterTextModel } from "@/lib/api/openrouterModels"
+
 /**
  * Vision quality check + SEO text for a finished content render (server-only).
  * Uses the same OpenRouter key as the studios, with a text+vision model.
  */
-
-const MODEL = "google/gemini-2.5-flash"
 
 export type RenderDescription = {
   qcScore: number
@@ -85,7 +85,7 @@ export async function describeRender(input: {
         "X-Title": "Renderspace AI",
       },
       body: JSON.stringify({
-        model: MODEL,
+        model: openRouterTextModel(),
         messages: [
           {
             role: "user",

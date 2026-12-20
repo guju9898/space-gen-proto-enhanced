@@ -48,11 +48,13 @@ export async function uploadBase64ToSupabase({
     // Convert base64 to Uint8Array buffer
     const binary = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))
 
+    const mime = base64DataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);/)?.[1] ?? "image/png"
+
     // Upload to Supabase Storage
     const { data, error } = await supabase.storage
       .from("renders")
       .upload(filePath, binary, {
-        contentType: "image/png",
+        contentType: mime,
         upsert: true
       })
 

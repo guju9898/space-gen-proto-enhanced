@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server"
-import Replicate from "replicate"
+import { generateImageFromOpenRouter } from "@/lib/api/generateImageFromOpenRouter"
 import { isString, isObject } from "@/lib/types/typeGuards"
 import { isInternalCall } from "@/lib/api/internalCall"
 
 export const runtime = "nodejs"
-
-function getReplicateClient(): Replicate | null {
-  const token = process.env.REPLICATE_API_TOKEN
-  if (!token) return null
-  return new Replicate({ auth: token })
-}
+export const maxDuration = 120
 
 export async function POST(request: Request) {
   // Server-to-server only (called by /api/demo-render, which enforces the demo limit).
@@ -18,10 +13,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Not found" }, { status: 404 })
   }
   try {
-    const replicate = getReplicateClient()
-    if (!replicate) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return NextResponse.json(
-        { error: "Image generation is not configured (missing REPLICATE_API_TOKEN)" },
+        { error: "Image generation is not configured (missing OPENROUTER_API_KEY)" },
         { status: 503 }
       )
     }
@@ -47,48 +41,24 @@ export async function POST(request: Request) {
       )
     }
 
-    // Prepare input for adirik/interior-design model
-    const input: {
-      prompt: string
-      image?: string
-      num_outputs?: number
-      guidance_scale?: number
-      num_inference_steps?: number
-    } = {
-      prompt: prompt.trim(),
-      num_outputs: 1,
-      guidance_scale: 7.5,
-      num_inference_steps: 50,
-    }
+    const imageInput = isString(image) && (image.startsWith("data:image/") || image.startsWith("http://") || image.startsWith("https://"))
+      ? image
+      : null
 
-    // Add image if provided (must be a valid URL or base64 data URL)
-    if (isString(image)) {
-      if (image.startsWith("data:image/") || image.startsWith("http://") || image.startsWith("https://")) {
-        input.image = image
-      } else {
-        console.warn("⚠️ Invalid image format, ignoring image parameter")
-      }
-    }
-
-    console.log("📤 Calling Replicate adirik/interior-design with:", {
-      promptLength: input.prompt.length,
-      hasImage: !!input.image,
+    console.log("📤 Calling OpenRouter interior generation with:", {
+      promptLength: prompt.trim().length,
+      hasImage: !!imageInput,
       realism: realism || "default"
     })
 
-    // Run Replicate adirik/interior-design model
-    const output = (await replicate.run(
-      "adirik/interior-design",
-      {
-        input,
-      }
-    )) as string | string[]
-
-    // Handle output (can be string or array)
-    const imageUrl = Array.isArray(output) ? output[0] : output
+    const imageUrl = await generateImageFromOpenRouter({
+      prompt: prompt.trim(),
+      image: imageInput,
+      renderType: "interior",
+    })
 
     if (!imageUrl) {
-      console.error("❌ No image URL returned from Replicate")
+      console.error("❌ No image URL returned from OpenRouter")
       return NextResponse.json(
         { error: "Failed to generate image" },
         { status: 500 }
@@ -102,11 +72,10 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
     })
   } catch (error) {
-    console.error("❌ Replicate generation error:", error)
+    console.error("❌ Interior generation error:", error)
     return NextResponse.json(
       { error: "Failed to process image generation request" },
       { status: 500 }
     )
   }
 }
-

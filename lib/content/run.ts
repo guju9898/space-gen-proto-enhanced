@@ -274,7 +274,7 @@ async function runOne(supabase: SupabaseClient, job: JobRow): Promise<"done" | "
   const url = await generateImageFromOpenRouter({
     prompt: job.prompt,
     image,
-    renderType: job.render_type === "landscape" ? "landscape" : "exterior",
+    renderType: job.render_type === "landscape" || job.render_type === "interior" ? job.render_type : "exterior",
     filePath,
     attemptId: job.id,
   })

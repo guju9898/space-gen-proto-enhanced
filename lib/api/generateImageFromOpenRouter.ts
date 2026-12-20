@@ -25,6 +25,8 @@
  * and maintains backward compatibility with other OpenRouter providers.
  */
 
+import { openRouterImageFallbackModel, openRouterImageModel } from "./openrouterModels"
+
 function isValidImageUrl(url: string | null | undefined): boolean {
   if (!url) return false
   // Accept HTTP/HTTPS URLs
@@ -43,7 +45,6 @@ function isValidImageUrl(url: string | null | undefined): boolean {
   return false
 }
 
-const MODEL = "google/gemini-2.5-flash-image"
 const ATTEMPT_CAP = 3
 
 function wait(ms: number): Promise<void> {
@@ -57,12 +58,14 @@ function backoff(attempt: number): number {
 export async function generateImageFromOpenRouter(config: {
   prompt: string
   image?: string | null
-  renderType: "exterior" | "landscape"
+  renderType: "exterior" | "landscape" | "interior"
   /** Storage path inside the "renders" bucket. Defaults to renders/<type>/<timestamp>.png */
   filePath?: string
   /** Logged with the outcome. Never sent to the image model. */
   attemptId?: string
-}, attempt = 1): Promise<string | null> {
+}, attempt = 1, modelOverride?: string): Promise<string | null> {
+  const MODEL = modelOverride || openRouterImageModel()
+  const FALLBACK = openRouterImageFallbackModel()
   const apiKey = process.env.OPENROUTER_API_KEY
 
   if (!apiKey) {
@@ -78,6 +81,7 @@ export async function generateImageFromOpenRouter(config: {
   try {
     const body: {
       model: string
+      models?: string[]
       messages: Array<{
         role: string
         content: Array<
@@ -89,6 +93,7 @@ export async function generateImageFromOpenRouter(config: {
       stream: boolean
     } = {
       model: MODEL,
+      ...(modelOverride || MODEL === FALLBACK ? {} : { models: [MODEL, FALLBACK] }),
       messages: [
         {
           role: "user",
@@ -128,7 +133,11 @@ export async function generateImageFromOpenRouter(config: {
       console.error("[generate]", config.attemptId ?? "none", MODEL, timedOut ? "timeout" : "provider", attempt)
       if (attempt < ATTEMPT_CAP) {
         await wait(backoff(attempt))
-        return generateImageFromOpenRouter(config, attempt + 1)
+        return generateImageFromOpenRouter(config, attempt + 1, modelOverride)
+      }
+      if (!modelOverride && MODEL !== FALLBACK) {
+        console.error("[generate]", config.attemptId ?? "none", MODEL, "fallback", FALLBACK)
+        return generateImageFromOpenRouter(config, 1, FALLBACK)
       }
       return null
     }
@@ -138,9 +147,14 @@ export async function generateImageFromOpenRouter(config: {
       console.error("[generate]", config.attemptId ?? "none", MODEL, res.status, attempt)
       const quota = res.status === 402 || res.status === 403
       const transient = res.status === 408 || res.status === 409 || res.status === 425 || res.status === 429 || res.status >= 500
+      const providerGone = res.status === 404
       if (!quota && transient && attempt < ATTEMPT_CAP) {
         await wait(backoff(attempt))
-        return generateImageFromOpenRouter(config, attempt + 1)
+        return generateImageFromOpenRouter(config, attempt + 1, modelOverride)
+      }
+      if (!quota && (providerGone || transient) && !modelOverride && MODEL !== FALLBACK) {
+        console.error("[generate]", config.attemptId ?? "none", MODEL, "fallback", FALLBACK, res.status)
+        return generateImageFromOpenRouter(config, 1, FALLBACK)
       }
       return null
     }
@@ -289,7 +303,7 @@ export async function generateImageFromOpenRouter(config: {
       
       if (attempt < 2) {
         await wait(backoff(attempt))
-        return generateImageFromOpenRouter(config, attempt + 1)
+        return generateImageFromOpenRouter(config, attempt + 1, modelOverride)
       }
       return null
     }
@@ -308,13 +322,13 @@ export async function generateImageFromOpenRouter(config: {
         return null
       }
 
-      console.log("[generate] ok", config.attemptId ?? "none", MODEL)
+      console.log("[generate] ok", config.attemptId ?? "none", result.model || MODEL)
       return uploadedUrl
     }
 
     // If it's already a direct URL, return it
     if (isValidImageUrl(imageUrl)) {
-      console.log("[generate] ok", config.attemptId ?? "none", MODEL)
+      console.log("[generate] ok", config.attemptId ?? "none", result.model || MODEL)
       return imageUrl
     }
 
