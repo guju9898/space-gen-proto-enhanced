@@ -55,7 +55,7 @@ Renderspace covers pool, patio, outdoor kitchen, landscape, exterior and interio
 - **When the client wants options.** Settings carry over, so you can change one thing at a time: travertine instead of flagstone, a different planting style, warmer lighting.
 - **In your marketing.** Every paid plan may use renders in proposals, websites, social posts and ads. Reselling the images is not allowed.
 
-![A rectangular pool with a light ivory travertine deck in a French pattern, a dark blue interior, and a white marble wall with bronze scuppers.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-03/pool-paver-patio-bronze-scuppers-atlanta-concept-06-152ad2.png)
+![Concept: rectangular pool, ivory travertine French-pattern deck, dark blue interior, marble wall with bronze scuppers](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-03/pool-paver-patio-bronze-scuppers-atlanta-concept-06-152ad2.png)
 
 [See this pool concept in the gallery](https://www.renderspace.ai/gallery/pool-paver-patio-bronze-scuppers-atlanta-concept-06-152ad2)
 

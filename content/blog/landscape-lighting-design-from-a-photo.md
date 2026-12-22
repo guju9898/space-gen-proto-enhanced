@@ -54,7 +54,7 @@ A useful concept shows the effect, not the fixture catalog:
 
 It should also respect the region. A Hill Country limestone house with live oaks wants a different lighting story than a Phoenix desert yard with agave and a flagstone path.
 
-![A modern home at night with warm uplights on tree canopies and soft wash lights on the facade, illuminating a stone path.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-18/landscape-lighting-dusk-tree-uplighting-austin-photo-to-concept-02-ea803f.png)
+![Concept: modern home at night with warm uplights on tree canopies, soft facade wash lights and a lit stone path](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-18/landscape-lighting-dusk-tree-uplighting-austin-photo-to-concept-02-ea803f.png)
 
 [See this Austin lighting concept in the gallery](https://www.renderspace.ai/gallery/landscape-lighting-dusk-tree-uplighting-austin-photo-to-concept-02-ea803f)
 
