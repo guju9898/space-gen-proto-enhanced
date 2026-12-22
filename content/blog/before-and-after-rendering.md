@@ -50,7 +50,7 @@ Keep everything that is real and staying: the building geometry, mature trees, u
 
 Let the property set the design, too. A Hill Country lot reads naturally with limestone, cedar and native grasses. A formal Dallas house suits brick, clipped hedges and symmetry. Planting that would not grow in the client's climate weakens the whole pair.
 
-![A Dallas-style home at dusk with step lights along a curved path and spotlights illuminating shrubs.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-24/landscape-lighting-dusk-step-and-wall-lights-dallas-photo-to-concept-03-f7ff7f.png)
+![Concept: Dallas-style home at dusk with step lights along a curved path and spotlights illuminating shrubs](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-24/landscape-lighting-dusk-step-and-wall-lights-dallas-photo-to-concept-03-f7ff7f.png)
 
 [See this lighting concept in the gallery](https://www.renderspace.ai/gallery/landscape-lighting-dusk-step-and-wall-lights-dallas-photo-to-concept-0-f7ff7f)
 

@@ -69,7 +69,7 @@ Here are Renderspace's current prices, so you can compare them with quotes you a
 
 Pack prices are before tax. Active Professional and Business subscribers get 15% off packs, and discounts don't stack. Packs must be used within 90 days of purchase. Every paid plan may use renders in proposals, websites, social and ads; reselling the images is not allowed. All current plans are on the [pricing page](/pricing).
 
-![A rectangular pool with a bluestone patio, white in-water loungers, and two multi-trunk olive trees in raised planters.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/pool-paver-patio-sun-shelf-dallas-concept-07-420e1f.png)
+![Concept: rectangular pool with a bluestone patio, white in-water loungers, and two multi-trunk olive trees in raised planters](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/pool-paver-patio-sun-shelf-dallas-concept-07-420e1f.png)
 
 [See this pool concept in the gallery](https://www.renderspace.ai/gallery/pool-paver-patio-sun-shelf-dallas-concept-07-420e1f)
 
