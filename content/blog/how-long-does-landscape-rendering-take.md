@@ -6,7 +6,7 @@ description: "How long does a landscape rendering take? Studio, freelancer and A
 excerpt: "Studio, freelancer and AI timelines for a landscape rendering, what drives each one, and why turnaround matters so much at the bidding stage."
 category: Workflow
 datePublished: 2026-10-19
-dateModified: 2026-10-19
+dateModified: 2026-12-24
 author: KeSean Fallon
 featuredImage: /gallery/backyard-deck-pergola-hammock-concept.jpg
 featuredImageAlt: "Backyard concept with a wood deck, a pergola with a hammock, raised stone planters, white flowers and a stepping-stone path"
@@ -93,6 +93,10 @@ Neither approach guarantees a contract. The advantage is being able to discover 
 ### How long does a 3D landscape rendering take?
 
 From a studio, days to weeks depending on size and revisions. One studio lists 3 to 5 days for a full house exterior. An AI concept from a photo with Renderspace typically takes about 30 seconds.
+
+### How long do renderings take?
+
+It depends on the method. An AI concept from a photo takes seconds; with Renderspace it is about 30 seconds per render. A studio 3D rendering takes days: ArchiCGI lists 3 to 5 days for a full house exterior and 1 to 3 weeks for larger exterior projects, and each revision round adds time.
 
 ### Why do renderings take so long?
 

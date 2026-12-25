@@ -1,12 +1,12 @@
 ---
 slug: how-much-does-a-rendering-cost
 title: "How Much Does a Rendering Cost? A Contractor Guide"
-seoTitle: "How Much Does a Rendering Cost? A Contractor Guide | Renderspace"
+seoTitle: "How Much Does a Rendering Cost? A Contractor Guide"
 description: "What a rendering costs for a contractor job: studio vs freelancer vs AI vs done-for-you packs, what drives price, and how to choose. See real prices."
 excerpt: "The four ways contractors get renderings, what drives the price of each, what an AI rendering costs, and when a done-for-you render pack is worth it."
 category: Human Polish
 datePublished: 2026-12-20
-dateModified: 2026-12-20
+dateModified: 2026-12-24
 author: KeSean Fallon
 featuredImage: /landing/renders/cta-render-01.jpg
 featuredImageAlt: "Concept rendering of a stone and cedar home with a covered patio, outdoor sofa, planters and a stepping-stone path"
@@ -18,7 +18,7 @@ relatedSlugs:
   - outsourced-visualization-for-landscape-contractors
 ---
 
-How much does a rendering cost? For a contractor job, it can cost anything from a few dollars of software credits to a sizable studio invoice, depending on who makes it, what it starts from and how fast you need it back. For most sales conversations, the useful question is not the cheapest price per image but what it costs to get a concept of the client's own property in front of them while the bid is still open.
+How much does a rendering cost? An outsourced exterior rendering from a studio or freelancer runs about $600 to $1,500 per image, according to Cedreo, a home design software company, while a photo-based AI concept uses plan credits, starting with the $19.99-a-week Intro Plan (40 credits, renews weekly until cancelled). The price depends on who makes it, what it starts from and how fast you need it back. For most sales conversations, the useful question is not the cheapest price per image but what it costs to get a concept of the client's own property in front of them while the bid is still open.
 
 This guide breaks down the four ways contractors usually get renderings, what drives the price of each, and where a done-for-you pack fits.
 
@@ -77,7 +77,7 @@ Pack prices are before tax. Active Professional and Business subscribers get 15%
 
 Doing it yourself makes sense on site, when you want a concept in front of the homeowner in about 30 seconds. A pack makes sense when the volume outruns your time: a stack of estimates to send this week, a slow season you want to use for marketing, or a new website gallery to fill.
 
-Many teams do both: Studio for the walkthrough, a pack for the backlog.
+Many teams do both: Studio for the walkthrough, a pack for the backlog. For turnaround by method, see [how long a landscape rendering takes](/blog/how-long-does-landscape-rendering-take).
 
 I'd look at what your time is worth before making that decision. If you're an independent contractor handling a handful of consultations each week and you enjoy developing concepts, Studio is probably all you need. I wouldn't encourage you to buy a pack unnecessarily. But if you're managing several crews, overseeing salespeople and struggling to get proposals out on time, outsourcing becomes a sensible business expense. You're not just paying for images. You're paying to remove a responsibility from your schedule so you can concentrate on activities that generate revenue.
 
@@ -96,6 +96,10 @@ For the patio cover, I'd request concepts comparing roof styles and ceiling mate
 For a straightforward front yard job involving routine plant replacement, I might skip the rendering altogether. The objective is to spend money where visualization genuinely helps resolve uncertainty, communicate value or advance the sale.
 
 ## Frequently asked questions
+
+### How much do people charge for renderings?
+
+It depends on who makes it. Studios and freelancers usually charge per image and per revision round; Cedreo, a home design software company, puts outsourced exterior renders at about $600 to $1,500 per image. Renderspace Studio starts at $19.99 a week for 40 credits, and done-for-you AI Render Packs start at $399 for 25 concepts ($349 on a first purchase).
 
 ### How much does a 3D rendering cost?
 
