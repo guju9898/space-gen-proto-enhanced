@@ -38,7 +38,7 @@ Here is how the main options compare:
 | Renderspace self-serve | $98/mo Professional (500 credits), or the $19.99-a-week Intro Plan | About 30 seconds per render | Showing the client their own yard on the visit |
 | Renderspace Human Polish | 25 concepts $399 ($349 on a first purchase) | 24-48 hours | Teams that want concepts made for them |
 
-Full plan details are on the [pricing page](/pricing).
+Full plan details are on the [pricing page](/pricing). For a full breakdown of what drives the price, see [how much does a rendering cost?](/blog/how-much-does-a-rendering-cost).
 
 ## When is a 3D rendering worth paying for?
 

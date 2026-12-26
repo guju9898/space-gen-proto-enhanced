@@ -6,7 +6,7 @@ description: "What is AI rendering? A plain-English answer for contractors: how 
 excerpt: "A plain-English answer to what AI rendering is: how it works, how it differs from 3D rendering, what contractors use it for, and what it can't do."
 category: Visualization
 datePublished: 2026-12-20
-dateModified: 2026-12-20
+dateModified: 2026-12-24
 author: KeSean Fallon
 featuredImage: /landing/renders/renderspace-exterior-02.webp
 featuredImageAlt: "Concept of a single-story brick home with a curving gravel path, a new lawn and mixed shrub borders"
@@ -30,7 +30,7 @@ A traditional rendering starts with a 3D model. Someone builds every wall, paver
 
 AI rendering skips the model. The AI has learned from a very large number of images what materials, plants, light and architecture look like. You give it a starting point, such as a photo of the job site, and tell it what to change: add a pool, swap the lawn for xeriscape, put a cedar pergola over the patio. It produces a new image that keeps the parts of the photo you want to keep and fills in the design.
 
-With Renderspace, that takes about 30 seconds per render, typically 20 to 40, and works from a phone photo.
+With Renderspace, that takes about 30 seconds per render, typically 20 to 40, and works from a phone photo. To show the change side by side, see [before and after renderings](/blog/before-and-after-rendering).
 
 ## What is the difference between AI rendering and 3D rendering?
 
@@ -86,7 +86,11 @@ For a contractor, I'd use that flexibility to discover what the homeowner actual
 
 ### Is AI rendering accurate?
 
-It is accurate enough to show the idea on the real property: the materials, the layout and the feel. It is not a measured drawing, so dimensions and construction details belong in your plans.
+Accurate enough to show the idea, not the measurements. A photo-based AI rendering keeps the real house, trees and slope recognizable and shows the materials, layout and feel of the design. Small details can vary between generations, so check doors, windows and property lines before you present it. Dimensions and construction details belong in your plans.
+
+### How much does AI rendering cost?
+
+It depends on the tool and how much you use it. Renderspace starts with the Intro Plan at $19.99 a week for 40 credits, renewing weekly until you cancel; Professional is $98 a month for 500 credits and Business $349 a month for 6,000. Done-for-you AI Render Packs start at $399 for 25 concepts. For a full comparison, see [how much does a rendering cost?](/blog/how-much-does-a-rendering-cost)
 
 ### Do I need design software skills to use AI rendering?
 

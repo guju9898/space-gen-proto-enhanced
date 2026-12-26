@@ -90,7 +90,7 @@ export default function DevelopersPage() {
               <figure className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#343434]">
                 <Image
                   src="/gallery/exterior-before.jpg"
-                  alt="Job-site exterior photo before redesign"
+                  alt="Before: job-site photo of a light blue two-story clapboard house with a front porch and a worn lawn"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 25vw"
@@ -103,7 +103,7 @@ export default function DevelopersPage() {
               <figure className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#343434]">
                 <Image
                   src="/gallery/exterior-after.jpg"
-                  alt="Photorealistic exterior concept generated in Renderspace"
+                  alt="Concept: modern two-story home with gray and white siding, a cedar-clad entry, new lawn and a paver walk"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 25vw"
