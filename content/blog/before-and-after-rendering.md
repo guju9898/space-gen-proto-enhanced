@@ -1,12 +1,12 @@
 ---
 slug: before-and-after-rendering
 title: "Before and After Renderings: Show Clients the Change"
-seoTitle: "Before and After Renderings: Show Clients the Change | Renderspace"
+seoTitle: "Before and After Rendering: Show Clients the Change"
 description: "How contractors use a before and after rendering to sell a project: the photo to take, what the after must keep, and how to present the pair."
 excerpt: 'What makes a before and after rendering convincing, how to take the "before" photo, what the "after" must keep, and how to present the pair to a client.'
 category: Visualization
 datePublished: 2026-12-20
-dateModified: 2026-12-20
+dateModified: 2026-12-28
 author: KeSean Fallon
 featuredImage: /gallery/exterior-after.jpg
 featuredImageAlt: "Two-story modern home concept with gray and white siding, a wood-clad entry, a new lawn and a concrete paver walkway"
@@ -86,6 +86,10 @@ I'd ask the homeowners which improvements they feel contribute most to their hom
 ### What is a before and after rendering?
 
 It is a pair of images: a photo of the property today and a photorealistic concept of the same view after the proposed work. Contractors use it to sell projects before they are built.
+
+### What does a house rendering before and after show?
+
+It shows the same view of a house twice: a photo of the home as it stands today and a photorealistic concept of that view after the work, such as new siding, a porch, a front walk or landscaping. Homeowners recognize their own house, so they can judge the change before they see the price.
 
 ### How long does it take to make one?
 

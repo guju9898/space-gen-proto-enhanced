@@ -51,7 +51,7 @@ I'm not against traditional rendering services. If you've already developed a de
 - **Does the design fit the region?** A Central Texas patio should read as limestone, cedar and native planting, not palms.
 - **Is it clear about what it is not?** Renderings are visualization only, not structural drawings or permit sets.
 
-![A Mediterranean-style outdoor dining terrace with a wisteria-covered timber pergola, limestone paving, and lemon trees.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-16/mediterranean-terrace-lemon-tree-urns-tampa-concept-06-7a7867.png)
+![Concept of a Mediterranean dining terrace with a wisteria-covered timber pergola, limestone paving and lemon trees](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-16/mediterranean-terrace-lemon-tree-urns-tampa-concept-06-7a7867.png)
 
 [See this terrace concept in the gallery](https://www.renderspace.ai/gallery/mediterranean-terrace-lemon-tree-urns-tampa-concept-06-7a7867)
 
@@ -71,7 +71,7 @@ One thing I'd caution contractors against is paying for renderings that are visu
 
 When the homeowner is standing next to you. A self-serve tool like Renderspace makes a concept from a phone photo in about 30 seconds, and settings carry over, so you can change one choice at a time: same pergola, different countertop. The pack fills your pipeline before the appointment; the on-site concept answers "what would it look like with..." before you leave the driveway.
 
-![An outdoor kitchen with a gabled cedar ceiling, concrete countertops, and warm oak-look porcelain cladding.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-30/outdoor-kitchen-pergola-bar-stools-and-pendants-southern-california-concept-09-5a5c17.png)
+![Outdoor kitchen concept with a gabled cedar ceiling, concrete countertops and warm oak-look porcelain cladding](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-30/outdoor-kitchen-pergola-bar-stools-and-pendants-southern-california-concept-09-5a5c17.png)
 
 [See this outdoor kitchen concept in the gallery](https://www.renderspace.ai/gallery/outdoor-kitchen-pergola-bar-stools-and-pendants-southern-california-co-5a5c17)
 
