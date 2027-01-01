@@ -6,7 +6,7 @@ description: "How to increase prices on landscaping services: give notice, tie t
 excerpt: "How to raise prices on landscaping services: give real notice, tie the price to a reason, offer options, and show the upgraded scope on the client's own property before the number."
 category: Workflow
 datePublished: 2026-11-30
-dateModified: 2026-12-16
+dateModified: 2026-12-31
 author: KeSean Fallon
 featuredImage: /gallery/brick-house-entry-lanterns-night-concept.jpg
 featuredImageAlt: "Night concept of a brick house with a flagstone terrace, clay urns and warm wall lanterns"
@@ -18,7 +18,7 @@ relatedSlugs:
   - how-to-win-more-landscaping-bids
 ---
 
-The way to raise prices on landscaping services without losing good clients is to raise what they get along with what they pay: give notice in plain words, tie the new price to a clear reason, and show the upgraded scope on their own property before they see the number. Clients push back on a price they cannot connect to anything. They accept one they can see.
+The way to increase prices for landscaping services without losing good clients is to raise what they get along with what they pay: give notice in plain words, tie the new price to a clear reason, and show the upgraded scope on their own property before they see the number. Clients push back on a price they cannot connect to anything. They accept one they can see.
 
 Most advice on this topic is about maintenance accounts and price increase letters. That matters, and we cover it below. But for design-build and install work, the bigger lever is different: the client is not comparing your new price to your old price. They are comparing it to the picture in their head. If that picture is fuzzy, every dollar feels like too much.
 
@@ -89,6 +89,10 @@ Let them compare the images. If they prefer particular elements from each, Rende
 ### How do you increase prices for landscaping services?
 
 Check what each account really costs you, give clients written notice before the new price starts (ideally ahead of the season or renewal), and tie the increase to a clear reason. For install and design-build work, offer options and show the upgraded design on the client's own property before the number.
+
+### How do you price landscape services?
+
+Start from your real costs, then add your margin. Add up labor hours at a rate that covers wages and burden, materials with your markup, equipment, overhead and the profit you need, and price each job from that, not from a competitor's number. For design-build work, show the finished scope on the client's yard so the price has something to attach to.
 
 ### How often should landscapers raise their prices?
 

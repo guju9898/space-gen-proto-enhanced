@@ -22,7 +22,7 @@ You have probably seen ads for "AI landscape design" software — upload a photo
 
 You are a contractor, not a hobbyist. You do not have time to test six apps to learn which claims hold up. This article is a straight evaluation framework: what the category is genuinely good at, what it is not, and how to tell the difference before you commit.
 
-**Short answer:** AI landscape design software turns a photo of a real yard into a photorealistic concept in seconds, which makes it useful for showing a client a direction during the estimate. It does not replace site measurements, engineering or permit drawings.
+**Can AI make a landscape rendering from a photo?** Yes. AI landscape design software turns a photo of a real yard into a photorealistic concept in seconds, which makes it useful for showing a client a direction during the estimate. It does not replace site measurements, engineering or permit drawings.
 
 ## What AI landscape software does well
 

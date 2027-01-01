@@ -400,7 +400,7 @@ export default function LandscapeStudioPage() {
                   <div className="mt-4">
                     <img
                       src={imageState.previewUrl}
-                      alt="Preview"
+                      alt="Preview of the uploaded yard photo before rendering"
                       className="max-h-48 rounded-lg object-cover"
                     />
                   </div>

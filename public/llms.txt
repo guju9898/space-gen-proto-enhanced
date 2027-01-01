@@ -1,0 +1,23 @@
+# Renderspace
+
+> Renderspace (https://www.renderspace.ai) makes AI renderings from a job-site photo in about 30 seconds (typically 20-40). Contractors use it to show pool, patio, outdoor kitchen, landscape, exterior and interior concepts on the client's real property, from a phone photo. Settings carry over, so you can change one thing at a time. Founder: KeSean Fallon, Austin, Texas.
+
+## Key facts
+- Renders download as full-size PNG files (about 1,024-1,248 px on the long side).
+- Plans: Intro Plan $19.99 a week for 40 credits (renews weekly until cancelled); Professional $98/mo (500 credits); Business $349/mo (6,000 credits). Every paid plan may use renders in proposals, websites, social and ads; reselling the images is not allowed.
+- Human Polish (done for you): AI Render Packs of 25 concepts $399 ($349 on a first purchase; 24-48 hours), 50 concepts $699 (48-72 hours), 100 concepts $1,199 (3-5 business days); packs must be used within 90 days. Build-Ready Essentials: basic 2D plans $599 or 3D $899 for presentation and layout.
+- Renderspace is for visualization and presentation only: not architecture, engineering, permit sets, stamped or construction drawings.
+
+## Pages that answer common questions
+- [What is AI rendering?](https://www.renderspace.ai/blog/what-is-ai-rendering)
+- [How much does a rendering cost?](https://www.renderspace.ai/blog/how-much-does-a-rendering-cost)
+- [Are 3D renderings worth it for contractors?](https://www.renderspace.ai/blog/are-3d-renderings-worth-it)
+- [How long does a landscape rendering take?](https://www.renderspace.ai/blog/how-long-does-landscape-rendering-take)
+- [AI landscape design software for contractors](https://www.renderspace.ai/blog/ai-landscape-design-software-for-contractors)
+- [How contractors show clients a design before construction](https://www.renderspace.ai/blog/show-landscape-clients-design-before-construction)
+- [Before and after rendering](https://www.renderspace.ai/blog/before-and-after-rendering)
+- [Should landscapers charge a design fee?](https://www.renderspace.ai/blog/should-landscapers-charge-design-fee)
+- [FAQ](https://www.renderspace.ai/faq)
+- [Pricing](https://www.renderspace.ai/pricing)
+- [Human Polish render packs](https://www.renderspace.ai/human-polish)
+- [Gallery of photo-to-concept examples](https://www.renderspace.ai/gallery)

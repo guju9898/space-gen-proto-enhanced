@@ -6,7 +6,7 @@ description: "Are 3D renderings worth it? What a rendering costs, how long it ta
 excerpt: "What 3D renderings cost, when a detailed model earns its price, and when a fast photo-based concept does the job better at the bidding stage."
 category: Comparison
 datePublished: 2026-10-19
-dateModified: 2026-12-07
+dateModified: 2026-12-31
 author: KeSean Fallon
 featuredImage: /gallery/modern-limestone-house-olive-trees-courtyard-concept.jpg
 featuredImageAlt: "Modern limestone house concept with olive trees, clay pots and a gravel forecourt"
@@ -18,7 +18,7 @@ relatedSlugs:
   - late-night-rendering-cost-before-estimate
 ---
 
-Paying for 3D renderings is worth it for contractors when the image helps win the job, and at the bidding stage a fast concept often does that job without the wait or the per-image cost. Save full 3D for big, complex projects where layout or grading has to be shown precisely; for most bids, the homeowner just needs to see their own yard finished at the first meeting.
+Yes, 3D renderings are worth it for contractors when the image helps win the job, but at the bidding stage a fast concept often does that job without the wait or the per-image cost. Save full 3D for big, complex projects where layout or grading has to be shown precisely; for most bids, the homeowner just needs to see their own yard finished at the first meeting.
 
 The real question is not "are renderings worth it" but "which kind, and when."
 
@@ -80,9 +80,9 @@ The rendering won't establish exact grading or construction costs, but it can he
 
 ## Frequently asked questions
 
-### How much does a 3D rendering of a backyard cost?
+### How much should a 3D rendering cost?
 
-Outsourced exterior renders commonly run hundreds to over a thousand dollars per image, depending on complexity and revisions. A Renderspace concept from a phone photo uses credits on a plan starting with the $19.99-a-week Intro Plan.
+An outsourced exterior 3D rendering usually costs about $600 to $1,500 per image, according to [Cedreo](https://cedreo.com/blog/architectural-rendering-costs), a home design software company, and more with extra views or revision rounds. A backyard concept from a phone photo costs far less: Renderspace's Intro Plan is $19.99 a week for 40 credits, renewing weekly until you cancel.
 
 ### Are cheap renderings worth it?
 

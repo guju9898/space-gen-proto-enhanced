@@ -176,7 +176,7 @@ export function DemoRenderGenerator() {
                 <div className="relative mt-2 aspect-video rounded-lg overflow-hidden border border-white/10">
                   <Image
                     src={imagePreview}
-                    alt="Preview"
+                    alt="Preview of the uploaded site photo before the demo concept"
                     fill
                     className="object-contain"
                   />
