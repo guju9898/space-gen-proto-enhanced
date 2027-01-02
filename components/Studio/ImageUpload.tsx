@@ -70,7 +70,7 @@ export function ImageUpload({ onUpload, currentPreview, accept = "image/*", maxS
         <div className="space-y-2">
           <img
             src={preview}
-            alt="Preview"
+            alt="Preview of the uploaded job-site photo before rendering"
             className="mx-auto max-h-48 rounded-lg object-cover"
           />
           <p className="text-sm text-muted-foreground">

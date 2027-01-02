@@ -386,7 +386,7 @@ export default function ExteriorStudioPage() {
                   <div className="mt-4">
                     <img
                       src={imageState.previewUrl}
-                      alt="Preview"
+                      alt="Preview of the uploaded home exterior photo before rendering"
                       className="max-h-48 rounded-lg object-cover"
                     />
                   </div>

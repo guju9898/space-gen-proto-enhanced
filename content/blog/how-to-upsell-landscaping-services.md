@@ -1,12 +1,12 @@
 ---
 slug: how-to-upsell-landscaping-services
 title: "How to Upsell Landscaping Services Without Being Pushy"
-seoTitle: "How to Upsell Landscaping Services Without Being Pushy | Renderspace"
+seoTitle: "How to Upsell Landscaping Services Without Being Pushy"
 description: "How to upsell landscaping services: tie each add-on to the client's goal, price it as an option and show it on their yard. See the method."
 excerpt: "Why clients cut landscaping add-ons, what makes a good upsell, and how to present lighting and other upgrades so they stay in the proposal."
 category: Workflow
 datePublished: 2026-11-04
-dateModified: 2026-11-04
+dateModified: 2026-12-31
 author: KeSean Fallon
 featuredImage: /gallery/brick-house-entry-lanterns-night-concept.jpg
 featuredImageAlt: "Night concept of a brick house with a flagstone terrace, clay urns and warm wall lanterns"
@@ -69,7 +69,7 @@ For more on structuring the whole proposal, see [visual proposals for homeowners
 
 - **Upselling before the base project is settled.** Get agreement on the main scope first.
 - **Adding everything at once.** Five add-ons at the bottom of an estimate look like a wish list.
-- **Discounting the core job to make room.** Protect the margin on the work they asked for.
+- **Discounting the core job to make room.** Protect the margin on the work they asked for. If your prices are simply too low, read [how to raise landscaping prices without losing clients](/blog/how-to-raise-landscaping-prices).
 - **Never bringing it up again.** A client who said no to lighting in spring may say yes when the patio is finished and they are sitting on it at dusk.
 
 One mistake I'd caution contractors against is introducing upgrades before establishing why the homeowner needs them. If someone asks for a simple patio and you immediately start pitching an outdoor kitchen, fireplace and premium lighting package, you've stopped listening. I'd settle the original scope first. Then introduce one relevant improvement, explain its benefit and show exactly how it changes their property. Renderspace's custom prompts make that comparison particularly useful because you can describe specific materials, fixtures and landscaping details rather than relying on generic designs.
@@ -93,6 +93,10 @@ Add-ons that finish the project the client already wants: landscape lighting, fi
 ### How do you upsell without sounding pushy?
 
 Tie each add-on to something the client said, offer it as a separate option with its own price, and show it on their property. Then let them choose.
+
+### What are some tips for upselling at a landscaping business?
+
+Upsell at the moment the client is deciding, and keep it to one or two relevant add-ons. Tie each one to something the client asked for, price it as a separate option, and show it on their own property. Good examples are landscape lighting, a seat wall, planting upgrades and shade structures. If they pass, bring it up again when it fits.
 
 ### Should add-ons be priced separately?
 

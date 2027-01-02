@@ -49,7 +49,7 @@ export default function StudioEmptyState({
               <div className="flex gap-3 overflow-x-auto pb-2">
                 <div className="relative min-w-[100px] cursor-pointer">
                   <div className="rounded-lg overflow-hidden border-2 border-purple-500">
-                    <img src="/studio/bedroom-thumbnail.jpg" alt="Bedroom" className="w-full h-[60px] object-cover" />
+                    <img src="/studio/bedroom-thumbnail.jpg" alt="Bedroom room type example thumbnail" className="w-full h-[60px] object-cover" />
                   </div>
                   <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
                     Bedroom
@@ -75,7 +75,7 @@ export default function StudioEmptyState({
               <div className="flex gap-3 overflow-x-auto pb-2">
                 <div className="relative min-w-[100px] cursor-pointer">
                   <div className="rounded-lg overflow-hidden border-2 border-transparent">
-                    <img src="/studio/modern-thumbnail.jpg" alt="Modern" className="w-full h-[60px] object-cover" />
+                    <img src="/studio/modern-thumbnail.jpg" alt="Modern design style example thumbnail" className="w-full h-[60px] object-cover" />
                   </div>
                   <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
                     Modern
