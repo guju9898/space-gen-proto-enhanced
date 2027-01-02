@@ -6,7 +6,7 @@ description: "Can you use AI renderings for HOA approval? What boards usually as
 excerpt: "What HOA boards usually ask for, where a photorealistic rendering helps the review, and why it supports the site plan instead of replacing it."
 category: Use case
 datePublished: 2026-10-19
-dateModified: 2026-10-19
+dateModified: 2026-12-21
 author: KeSean Fallon
 featuredImage: /gallery/exterior-after.jpg
 featuredImageAlt: "Two-story modern home concept with gray and white siding, a wood-clad entry, a new lawn and a concrete paver walkway"
@@ -86,6 +86,10 @@ The board still makes its decision according to its own requirements. But a coor
 ### Will an HOA accept an AI rendering instead of a site plan?
 
 Usually not. Most boards want a scaled site plan and material details. Use the rendering alongside those documents to show what the finished change will look like.
+
+### Are AI renderings accurate enough to show an HOA board?
+
+Accurate enough to show direction, not measurements. A photo-based rendering keeps the real house and yard recognizable, but small details can vary between generations, so check doors, windows, trees and property lines against the site before you present it. Label it a concept rendering and pair it with the scaled site plan the board asks for.
 
 ### Do I have to tell the board the rendering is AI-generated?
 

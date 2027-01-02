@@ -72,7 +72,7 @@ On paper, the better option is just a bigger number. On their own house, it is a
 
 Now the client is choosing between two versions of their yard, not between your price and someone else's.
 
-![A front yard with a curved travertine walkway, low stone seat wall, white roses, and clipped boxwood borders.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-24/front-yard-curb-appeal-stone-seat-wall-orlando-photo-to-concept-04-6d5a6b.png)
+![Concept: front yard with a curved travertine walkway, low stone seat wall, white roses, and clipped boxwood borders](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-24/front-yard-curb-appeal-stone-seat-wall-orlando-photo-to-concept-04-6d5a6b.png)
 
 [See this travertine walkway concept in the gallery](https://www.renderspace.ai/gallery/front-yard-curb-appeal-stone-seat-wall-orlando-photo-to-concept-04-6d5a6b)
 

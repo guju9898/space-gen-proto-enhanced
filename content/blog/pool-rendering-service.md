@@ -18,7 +18,7 @@ relatedSlugs:
   - how-long-does-landscape-rendering-take
 ---
 
-A pool rendering is a photorealistic image of a proposed swimming pool, shown before the dig; a pool rendering service makes those images so a homeowner can see the pool first. For pool builders, the most useful kind renders the pool into a photo of the client's own backyard and comes back while the bid is still open.
+A pool rendering is a photorealistic image of a proposed swimming pool, shown before the dig; a pool rendering service makes those images so a homeowner can see the pool first. In pool construction, "render" can also mean the cement coat applied to a pool shell before tiling; this guide is about design images. For pool builders, the most useful kind renders the pool into a photo of the client's own backyard and comes back while the bid is still open.
 
 Most pool rendering services were built for a different buyer. Here is how to choose one that fits a builder's sales cycle.
 

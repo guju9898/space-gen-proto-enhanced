@@ -49,8 +49,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "vs-chatgpt",
-    q: "Can't I just do this with ChatGPT or Gemini?",
-    a: "You can get an image from ChatGPT or Gemini, but they're general-purpose tools that need careful prompting and don't stay consistent from one image to the next. Renderspace is built for one job: turning a photo of your client's actual property into a client-ready concept. You choose the space type, style, materials, lighting and mood from presets instead of writing prompts, keep those settings while you change one thing, download a full-size PNG, and share the result with your client. It's fast enough to use during the estimate.",
+    q: "Can ChatGPT or Gemini make a rendering of my client's yard?",
+    a: "They can make an image, but they are general-purpose tools that need careful prompting and don't stay consistent from one image to the next. Renderspace is built for one job: turning a photo of your client's actual property into a client-ready concept. You choose the space type, style, materials, lighting and mood from presets instead of writing prompts, keep those settings while you change one thing, download a full-size PNG, and share the result with your client. It's fast enough to use during the estimate.",
     surfaces: ["home", "faq"],
   },
   {

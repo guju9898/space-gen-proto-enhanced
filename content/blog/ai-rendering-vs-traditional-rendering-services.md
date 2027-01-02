@@ -83,6 +83,10 @@ The mistake is not picking the "wrong" model once. It is using the same model fo
 
 A traditional pipeline runs brief, production, review and revision, measured in days per deliverable. An AI-assisted pipeline starts from a job-site photo and returns a concept in about 30 seconds, and you change one setting at a time instead of waiting on a revision round.
 
+### Is AI replacing 3D rendering?
+
+No, not outright. AI rendering is taking over fast early concepts, such as showing a homeowner a design on a photo of their own yard in about 30 seconds. Detailed 3D modeling and studio rendering still fit work that needs exact dimensions, consistent views from many angles or construction documents. Many contractors use AI first and 3D later.
+
 ### Can I use both?
 
 Yes. Many contractors use AI concepts to agree on a direction during the estimate, then hand the approved direction to a studio or a done-for-you service for the presentation set.

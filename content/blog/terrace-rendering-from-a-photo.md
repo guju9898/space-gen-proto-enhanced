@@ -44,7 +44,7 @@ A good terrace concept answers the questions a plan can't:
 
 Keep the house, the mature trees and the property lines exactly as they are. If the concept moves the house or removes an oak the client loves, they stop trusting the picture.
 
-![An outdoor dining terrace with terracotta tiles, a rustic wooden pergola, lemon trees in urns and Mediterranean planting.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-20/mediterranean-terrace-lemon-tree-urns-southern-california-photo-to-concept-05-60ab87.png)
+![Concept: outdoor dining terrace with terracotta tiles, a rustic wood pergola, lemon trees in urns and Mediterranean planting](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-20/mediterranean-terrace-lemon-tree-urns-southern-california-photo-to-concept-05-60ab87.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/mediterranean-terrace-lemon-tree-urns-southern-california-photo-to-con-60ab87)
 
@@ -81,7 +81,7 @@ Then I'd ask the homeowner what they liked and what they'd change. If they prefe
 
 I'd compare the concepts with them before developing the actual design. Grades, drainage and wall engineering would still need to be verified separately.
 
-![An outdoor dining terrace with a timber pergola covered in wisteria, a long dining table and a carved wall fountain.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-28/mediterranean-terrace-limestone-wall-fountain-dallas-concept-11-698283.png)
+![Concept: outdoor dining terrace with a timber pergola covered in wisteria, a long dining table and a carved wall fountain](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-28/mediterranean-terrace-limestone-wall-fountain-dallas-concept-11-698283.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/mediterranean-terrace-limestone-wall-fountain-dallas-concept-11-698283)
 
