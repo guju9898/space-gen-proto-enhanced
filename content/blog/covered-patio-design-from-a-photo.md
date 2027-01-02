@@ -43,7 +43,7 @@ Because the homeowner isn't buying a cover. They're buying a change to the back 
 
 Keep the house, the windows and the mature trees exactly as they are. The cover should look like it was always part of the plan.
 
-![A covered patio at dusk with a gable roof, wood ceiling, limestone fireplace and light-colored patio pavers.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-04/covered-patio-limestone-fireplace-dallas-concept-07-784d67.png)
+![Concept: covered patio at dusk with a gable roof, wood ceiling, limestone fireplace and light-colored patio pavers](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-04/covered-patio-limestone-fireplace-dallas-concept-07-784d67.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/covered-patio-limestone-fireplace-dallas-concept-07-784d67)
 
@@ -60,7 +60,7 @@ Let the property set the design. In Central Texas, that often means a cedar or s
 
 I think a patio cover looks intentional when its proportions and materials feel like a continuation of the house. On a Hill Country home, I'd explore limestone columns, exposed cedar beams and a roof form that complements the existing architecture. For a more traditional Dallas property, matching brickwork and roof materials might make more sense. I'd steer away from oversized columns, awkward roof connections and designs that sacrifice natural light just to maximize coverage. The structure should improve the home, not overwhelm it.
 
-![A covered patio with a warm-gray porcelain tile floor, a white ceiling and a black solar screen on one side.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/covered-patio-solar-screens-austin-concept-16-a701fc.png)
+![Concept: covered patio with a warm-gray porcelain tile floor, a white ceiling and a black solar screen on one side](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/covered-patio-solar-screens-austin-concept-16-a701fc.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/covered-patio-solar-screens-austin-concept-16-a701fc)
 

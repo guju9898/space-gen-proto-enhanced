@@ -51,7 +51,7 @@ Let the architecture and the climate pick the direction, then offer one alternat
 
 Planting has to fit the climate. A courtyard full of plants that would not survive your client's summer weakens the whole concept.
 
-![A formal courtyard garden at dusk with a tiered fountain, travertine paving, boxwood hedges, Italian cypress, and lavender.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-21/formal-courtyard-marble-fountain-austin-concept-22-b47f38.png)
+![Concept: formal courtyard garden at dusk with a tiered fountain, travertine paving, boxwood hedges, cypress and lavender](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-21/formal-courtyard-marble-fountain-austin-concept-22-b47f38.png)
 
 [See this Austin courtyard concept in the gallery](https://www.renderspace.ai/gallery/formal-courtyard-marble-fountain-austin-concept-22-b47f38)
 

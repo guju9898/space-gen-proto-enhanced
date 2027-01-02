@@ -51,7 +51,7 @@ Not everything. The first concept has one job: get the homeowner to agree on the
 
 Once those four are agreed, the details follow quickly. Because settings carry over in Renderspace, you can then change one thing at a time: same layout, different stone; same patio, add a fire feature.
 
-![A backyard pool at dusk with a diving board, surrounded by grass and uplit Italian cypress trees, and a waterfall.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-03/landscape-lighting-dusk-uplit-cypress-atlanta-photo-to-concept-03-5f0a29.png)
+![Concept: backyard pool at dusk with a diving board, surrounded by grass and uplit Italian cypress trees, and a waterfall](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-11-03/landscape-lighting-dusk-uplit-cypress-atlanta-photo-to-concept-03-5f0a29.png)
 
 [See this backyard concept in the gallery](https://www.renderspace.ai/gallery/landscape-lighting-dusk-uplit-cypress-atlanta-photo-to-concept-03-5f0a29)
 
@@ -69,7 +69,7 @@ I haven't personally documented a contractor winning a backyard bid through this
 
 Instead of immediately presenting the estimate, I'd ask the homeowner what they'd change. If they wanted porcelain pavers instead of limestone, we'd explore that variation while keeping the overall layout consistent. That conversation would help establish the design direction before finalizing the scope and price.
 
-![A covered patio with a warm-gray porcelain tile floor, white ceiling, and a black solar screen on one side.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/covered-patio-solar-screens-austin-concept-16-a701fc.png)
+![Concept: covered patio with a warm-gray porcelain tile floor, white ceiling, and a black solar screen on one side](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-31/covered-patio-solar-screens-austin-concept-16-a701fc.png)
 
 [See this covered patio concept in the gallery](https://www.renderspace.ai/gallery/covered-patio-solar-screens-austin-concept-16-a701fc)
 

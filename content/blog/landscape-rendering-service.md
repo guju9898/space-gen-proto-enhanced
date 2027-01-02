@@ -63,7 +63,7 @@ Renderspace [Human Polish](/human-polish) packs are for contractors who want the
 
 Active Professional and Business subscribers get 15% off packs, and discounts do not stack. Packs must be used within 90 days of purchase, and prices are before tax. If you need layout drawings for presentation, Build-Ready Essentials offers basic 2D plans for $599 (3 to 5 business days) or 3D for $899 (5 to 10 business days). Everything is visualization and presentation only, not architecture, engineering, permit sets or construction drawings.
 
-![A front yard with a curved tumbled travertine walkway, a multi-trunk crape myrtle, white shrub roses, and boxwood borders.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-28/front-yard-curb-appeal-crape-myrtle-focal-tree-orlando-photo-to-concept-03-57b5b5.png)
+![Concept: front yard with a curved tumbled travertine walkway, a multi-trunk crape myrtle, white shrub roses and boxwood](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-28/front-yard-curb-appeal-crape-myrtle-focal-tree-orlando-photo-to-concept-03-57b5b5.png)
 
 [See this front yard concept in the gallery](https://www.renderspace.ai/gallery/front-yard-curb-appeal-crape-myrtle-focal-tree-orlando-photo-to-concep-57b5b5)
 

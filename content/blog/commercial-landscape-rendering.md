@@ -42,7 +42,7 @@ A picture travels better than a scope. The person who forwards your proposal can
 3. **Planting that fits the region.** Durable, climate-appropriate trees and beds that suit the building.
 4. **The building as it is.** Keep the architecture, windows, signage and mature trees exactly where they are.
 
-![A commercial courtyard with granite setts, sand-colored shade sails, a black granite water wall and live oaks.](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-22/commercial-courtyard-granite-water-wall-dallas-concept-13-505b9e.png)
+![Concept: commercial courtyard with granite setts, sand-colored shade sails, a black granite water wall and live oaks](https://swcbfogvadsissikiupx.supabase.co/storage/v1/object/public/renders/content/2026-10-22/commercial-courtyard-granite-water-wall-dallas-concept-13-505b9e.png)
 
 [See this concept in the Renderspace gallery](https://www.renderspace.ai/gallery/commercial-courtyard-granite-water-wall-dallas-concept-13-505b9e)
 
