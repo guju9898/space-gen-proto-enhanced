@@ -2,7 +2,7 @@
 slug: how-much-does-a-rendering-cost
 title: "How Much Does a Rendering Cost? A Contractor Guide"
 seoTitle: "How Much Does a Rendering Cost? A Contractor Guide"
-description: "How much does a rendering cost? Studio 3D renders run about $250-$2,500 per image; AI concepts start at $19.99 a week. Compare all four options."
+description: "How much does a rendering cost? Outsourced exterior renders run about $600-$1,500 per image; AI concepts start at $19.99 a week. Compare all four options."
 excerpt: "The four ways contractors get renderings, what drives the price of each, what an AI rendering costs, and when a done-for-you render pack is worth it."
 category: Human Polish
 datePublished: 2026-12-20
@@ -105,7 +105,7 @@ It depends on who makes it. Studios and freelancers usually charge per image and
 
 ### How much does a 3D rendering cost?
 
-Most studio 3D renderings cost about $250 to $2,500 per image, according to [Rapid Renders](https://rapidrenders.com/3d-rendering-pricing/), a rendering studio, with exteriors usually priced above interiors. The number rises with scene complexity, extra views and revision rounds. A photo-based AI concept costs far less per image: Renderspace's Intro Plan is $19.99 a week for 40 credits, renewing weekly until you cancel.
+An outsourced exterior 3D rendering from a studio or freelancer runs about $600 to $1,500 per image, according to Cedreo, a home design software company. The number rises with scene complexity, extra views and revision rounds. A photo-based AI concept costs far less per image: Renderspace's Intro Plan is $19.99 a week for 40 credits, renewing weekly until you cancel.
 
 ### Is a cheaper rendering good enough to win a bid?
 
