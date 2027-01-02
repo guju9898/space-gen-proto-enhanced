@@ -6,7 +6,7 @@ description: "Should landscapers charge a design fee? The case for and against, 
 excerpt: "The case for and against charging a landscape design fee, how to credit it toward the project, and how a quick concept makes homeowners glad to pay it."
 category: Workflow
 datePublished: 2026-10-23
-dateModified: 2026-10-23
+dateModified: 2026-12-28
 author: KeSean Fallon
 featuredImage: /landing/renders/renderspace-exterior-02.webp
 featuredImageAlt: "Concept of a single-story brick home with a curving gravel path, a new lawn and mixed shrub borders"
@@ -85,6 +85,10 @@ For more on pricing your work without discounting it, see [how to win more lands
 ### Do most landscape designers charge for design?
 
 Practices vary by company and market. Some design-build firms charge and credit the fee toward installation; others still offer free design to win appointments. Decide based on how much design time each project takes you.
+
+### How much should a design fee be?
+
+It should cover the design time you put in. Structure Studios, a landscape design software company, reports that most landscape designers charge $50 to $150 an hour. Many design-build firms set a flat fee from their usual design hours and credit it toward installation if the client hires them, so the client sees it as part of the project.
 
 ### Should the design fee be refundable?
 

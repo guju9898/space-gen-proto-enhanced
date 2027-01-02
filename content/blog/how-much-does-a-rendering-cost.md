@@ -2,11 +2,11 @@
 slug: how-much-does-a-rendering-cost
 title: "How Much Does a Rendering Cost? A Contractor Guide"
 seoTitle: "How Much Does a Rendering Cost? A Contractor Guide"
-description: "What a rendering costs for a contractor job: studio vs freelancer vs AI vs done-for-you packs, what drives price, and how to choose. See real prices."
+description: "How much does a rendering cost? Outsourced exterior renders run about $600-$1,500 per image; AI concepts start at $19.99 a week. Compare all four options."
 excerpt: "The four ways contractors get renderings, what drives the price of each, what an AI rendering costs, and when a done-for-you render pack is worth it."
 category: Human Polish
 datePublished: 2026-12-20
-dateModified: 2026-12-24
+dateModified: 2026-12-28
 author: KeSean Fallon
 featuredImage: /landing/renders/cta-render-01.jpg
 featuredImageAlt: "Concept rendering of a stone and cedar home with a covered patio, outdoor sofa, planters and a stepping-stone path"
@@ -21,6 +21,8 @@ relatedSlugs:
 How much does a rendering cost? An outsourced exterior rendering from a studio or freelancer runs about $600 to $1,500 per image, according to Cedreo, a home design software company, while a photo-based AI concept uses plan credits, starting with the $19.99-a-week Intro Plan (40 credits, renews weekly until cancelled). The price depends on who makes it, what it starts from and how fast you need it back. For most sales conversations, the useful question is not the cheapest price per image but what it costs to get a concept of the client's own property in front of them while the bid is still open.
 
 This guide breaks down the four ways contractors usually get renderings, what drives the price of each, and where a done-for-you pack fits.
+
+This guide is about design renderings: the images that show a project before it is built. If you are pricing a cement or acrylic render coat for a wall, that is a plastering quote, not a visualization.
 
 One of the questions I kept coming back to while developing Renderspace was how much a contractor should reasonably spend pursuing a job they haven't won yet. Outsourcing a rendering can mean waiting days or even weeks for an image that still needs revisions. Meanwhile, skipping the rendering altogether leaves the homeowner trying to interpret a written estimate. Neither option is particularly attractive when you're managing several active bids. I wanted to make visualization affordable enough that contractors could incorporate it into their everyday sales process rather than reserving it for their largest projects.
 
@@ -49,7 +51,7 @@ Revisions are the expense I'd pay closest attention to. Imagine commissioning a 
 
 ## How much does an AI rendering cost?
 
-Here are Renderspace's current prices, so you can compare them with quotes you already have.
+Here are Renderspace's current prices, so you can compare them with quotes you already have. New to the term? Start with [what AI rendering is](/blog/what-is-ai-rendering).
 
 **Self-serve (Studio):**
 
@@ -103,7 +105,7 @@ It depends on who makes it. Studios and freelancers usually charge per image and
 
 ### How much does a 3D rendering cost?
 
-It depends on who makes it and what it starts from. Studio renderings built from plans carry the most labor and are priced accordingly. A photo-based AI concept starts from your photo, so there is far less labor in each image; Renderspace's Intro Plan is $19.99 a week for 40 credits.
+An outsourced exterior 3D rendering from a studio or freelancer runs about $600 to $1,500 per image, according to Cedreo, a home design software company. The number rises with scene complexity, extra views and revision rounds. A photo-based AI concept costs far less per image: Renderspace's Intro Plan is $19.99 a week for 40 credits, renewing weekly until you cancel.
 
 ### Is a cheaper rendering good enough to win a bid?
 
